@@ -1,4 +1,4 @@
-To start LAP6, mount a tape on drive 0 with LAP6 starting from block 400, and type `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing DO.
+To start LAP6, mount a tape on drive 0 with LAP6 starting from block 300, and type `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing DO.
 
 Once LAP6 has started, a line editor is entered.  Most keys add text to the current line.  DEL (or Backspace) deletes the entire line.
 
