@@ -22,7 +22,7 @@ Important meta commands:
 - LO (file,unit) - load and run latest converted program, or the specified entry.
 - SB file,unit - take the latest converted program and save binary into the specified entry.
 
-Any meta command that accesses a tape will take a long time.  A real LINC machine would provide feedback from spinning tape drives, but the emulator doesn't have those.  But it does have the speaker, which can play data from the S address register if you type `SET MUS ENABLED S10`.  LAP6 will buzz when accessing the ape, and trill when it passes over a tape block.  If you type `SET MUS SCOPE` a window pops up and displays the audio signal.
+Any meta command that accesses a tape will take a long time.  A real LINC machine would provide feedback from spinning tape drives, but the emulator doesn't have those.  But it does have the speaker, which can play data from the S address register if you type `SET MUS ENABLED S10`.  LAP6 will buzz when accessing the tape, and trill when it passes over a tape block.  If you type `SET MUS SCOPE` a window pops up and displays the audio signal.
 
 Program call and return conventions:
 - A program LO-aded from LAP6 will be started from location 1.  It should probably jump from there to address 20, which is the normal starting address for most programs.
