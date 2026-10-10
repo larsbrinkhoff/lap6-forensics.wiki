@@ -1,0 +1,28 @@
+To start LAP6, mount a tape on drive 0 with LAP6 starting from block 400, and type `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing DO.
+
+Once LAP6 has started, a line editor is entered.  Most keys add text to the current line.  DEL (or Backspace) deletes the entire line.
+
+To restart LAP6 and erase all text, press F2 which is a shortcut for pushing START 20.
+
+To type any "upper case" character, first type CASE which is mapped to Shift.
+
+Enter is called EOL.
+
+To issue a LAP6 command, first type CASE EOL, which is META.  For convenience you can also type Alt.
+
+To move to a line, type META and then the line number, terminated by EOL.  To move up and down by pages, type CASE Q and CASE 0, or PageUp and PageDown for convenience.  To move by lines, type CASE W and CASE 1, or Arrow Up and Arrow Down.
+
+LAP6 can store documents on a tape, called "a file".  Documents in the "file" are called "entries".  An entry can have a name up to eight characters.  An entry can have both a "manuscript" (text) and a "binary" (program code).
+
+Important meta commands:
+- DX (unit) - display file index.
+- AM file,unit - add (append) manuscript to the editor.
+- SM file,unit - save manuscript to a file (tape).
+- CV - convert manuscript currently in editor.
+- LO (file,unit) - load and run latest converted program, or the specified entry.
+- SB file,unit - take the latest converted program and save binary into the specified entry.
+
+Program call and return conventions:
+- A program LO-aded from LAP6 will be started from location 1.  It should probably jump from there to address 20, which is the normal starting address for most programs.
+- A program must exit back to LAP6 with an RCG 7|300 instruction at location 15-16.
+- If a program exits by a key stroke detected with KST, it's prudent to consume it with KEY before jumping to 15.
