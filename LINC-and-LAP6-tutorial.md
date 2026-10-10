@@ -46,3 +46,5 @@ A simple "hello line" program would be:
     KEY     [YES? CONSUME
     JMP 15  [EXIT
 ```
+
+To play music, a specially prepared tape should be mounted and started from drive 1.  A music data tape should be mounted on drive 0.  LAP6 will start normally.  The file has manuscripts with music notation.  To play an entry, F2 clear the current manuscript if necessary, AM load a manuscript, and type META FM.  The META F command runs code from block 317, receiving the next character after F.  On the music tape, it a program to handle music.  META FM is for converting the manuscript and they playing the result.  META FP will play the latest converted music.  Type any key to exit back to LAP6.
