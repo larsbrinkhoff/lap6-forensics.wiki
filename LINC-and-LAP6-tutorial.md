@@ -26,3 +26,21 @@ Program call and return conventions:
 - A program LO-aded from LAP6 will be started from location 1.  It should probably jump from there to address 20, which is the normal starting address for most programs.
 - A program must exit back to LAP6 with an RCG 7|300 instruction at location 15-16.
 - If a program exits by a key stroke detected with KST, it's prudent to consume it with KEY before jumping to 15.
+
+A simple "hello line" program would be:
+
+```
+    ⊟1
+    JMP 20  [START HERE
+    ⊟15
+    RCG     [EXIT HERE
+    7|300   [TO LAP6
+    ⊟20
+    CLR     [CLEAR ACCUMULATOR - Y COORDINATE
+    STA 1   [CLEAR LOCATION 1 - X COORDINATE
+#1A DIS i 1 [PLOT A POINT AND ADVANCE X
+    KST     [CHECK FOR KEY STRUCK
+    JMP 1A  [NO? LOOP
+    KEY     [YES? CONSUME
+    JMP 15  [EXIT
+```
