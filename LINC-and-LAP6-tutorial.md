@@ -32,7 +32,8 @@ This is the original LINC keyboard.
 The emulators maps the LINC keys onto corresponding keys on a standard PC keyboard like this.  Note that symbols that are unshifted on a PC keyboard may need <kbd>CASE</kbd> to type on the emulator.  
 <img width="1003" height="367" alt="image" src="https://github.com/user-attachments/assets/c041b1a0-614a-4261-95ab-8455f73509d7" />
 
-LAP6 can store documents on a tape, called _a file_.  Documents in the _file_ are called _entries_.  An entry can have a name up to eight characters.  An entry can have both a _manuscript_ (text) and a _binary_ (program code).  Two fixed blocks 426-427 on the tape holds the directory of all entries, called the _file index_.
+LAP6 can store documents on a tape, called _a file_.  Documents in the _file_ are called _entries_.  An entry can have a name up to eight characters.  An entry can have both a _manuscript_ (text) and a _binary_ (program code).  Two fixed blocks 426-427 on the tape holds the directory of all entries, called the _file index_.  This is the file index on a tape with the LAP6 manuscripts.  There are only M type entries, because there are no binaries on this tape.  
+<img width="413" height="347" alt="image" src="https://github.com/user-attachments/assets/5dd37086-6981-4430-8dd9-2cc7fe0d8019" />
 
 <kbd>Enter</kbd> is called <kbd>EOL</kbd>, and is used to end lines and terminate command.  To issue a LAP6 command, first type <kbd>CASE</kbd> <kbd>EOL</kbd>, which is META.  For convenience you can also type <kbd>Alt</kbd> on the emulator.  LAP6 will display a right arrow 🡒 at the bottom of the display to indicate it's ready to accept a command.
 
@@ -45,9 +46,6 @@ Important META commands:
 - CV - _convert_ (assemble) the manuscript currently in editor.
 - LO (file,unit) - load and run the latest converted program, or the specified entry.
 - SB file,unit - take the latest converted program and save binary into the specified entry.
-
-This is the file index on a tape with the LAP6 manuscripts.  There are only M type entries, because there are no binaries on this tape.  
-<img width="413" height="347" alt="image" src="https://github.com/user-attachments/assets/5dd37086-6981-4430-8dd9-2cc7fe0d8019" />
 
 Any META command that accesses a tape will take a long time.  A real LINC machine would provide feedback from spinning tape drives, but the emulator doesn't have those.  But it does have the speaker, which can play data from the S address register if you type to SIMH `SET MUS ENABLED S10`.  LAP6 will buzz when accessing the tape, and trill when it passes over tape blocks.  If you type `SET MUS SCOPE` a window pops up and displays the audio signal.
 
@@ -75,7 +73,7 @@ Here is a simple "hello line" program.  Make sure to make the "i" in there lower
     JMP 15  [EXIT
 ```
 
-To assemble this, type `META CV`.  This will will first load the assembler from tape, so be patient.  When done, it will display errors if any (none if you typed it right), memory allocations, and a symbol table.  Press <kbd>EOL</kbd> to advance and get back to the manuscript.  To run it, type `META LO`.  It should display a horizontal line across the middle of the CRT.  Type any key to exit.
+You may want to save your masterpiece with `META SM HELLO,0`.  To assemble this, type `META CV`.  This will will first load the assembler from tape, so be patient.  When done, it will display errors if any (none if you typed it right), memory allocations, and a symbol table.  Press <kbd>EOL</kbd> to advance and get back to the manuscript.  To run it, type `META LO`.  It should display a horizontal line across the middle of the CRT.  Type any key to exit.
 
 It's easy to make a tiny mistake, leaving you with a blank screen and no indication what's going on.  The front panel lights would have been good to have in this situation.  Fortunately there is an equivalent in the SIMH command line.  You can type <kbd>Control</kbd>+<kbd>E</kbd> (the standard SIMH break key) to stop the simulation and examine the machine state.  Is P pointing to a reasonable instruction address?  Type `EXAMINE -M 0-25` to see if the instructions there match what you typed.
 
