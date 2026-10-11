@@ -60,4 +60,6 @@ A simple "hello line" program would be:
     JMP 15  [EXIT
 ```
 
+To assemble this, type META CV.  This will will first load the assembler from tape, so be patient.  When done, it will display errors if any (none if you typed it right), memory allocations, and a symbol table.  Press EOL to advance and get back to the manuscript.  To run it, type LO.  It should display a horizontal line across the middle of the CRT.  Type any key to exit.
+
 To play music, a specially prepared tape should be mounted and started from drive 1.  A music data tape should be mounted on drive 0.  LAP6 will start normally.  The file has manuscripts with music notation.  To play an entry, F2 clear the current manuscript if necessary, AM load a manuscript, and type META FM.  The META F command runs code from block 317, receiving the next character after F.  On the music tape, it holds a program to handle music.  META FM is for converting the current manuscript and then playing the result.  META FP will play the latest converted music.  Type any key to exit back to LAP6.
