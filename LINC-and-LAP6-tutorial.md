@@ -54,6 +54,7 @@ Any META command that accesses a tape will take a long time.  A real LINC machin
 Program call and return conventions:
 - A program LO-aded from LAP6 will be started from location 1.  It should probably jump from there to address 20, which is the normal starting address for most programs.
 - A program must exit back to LAP6 with an RCG 7|300 instruction at location 15-16.
+- Other than that, locations 1-17 normally don't have any code since they are frequently used as indirect address registers.  Location 0 holds the return address from subroutines.
 - If a program exits by a key stroke detected with KST, it's prudent to consume it with KBD before jumping to 15.
 
 A simple "hello line" program would be:
@@ -61,13 +62,13 @@ A simple "hello line" program would be:
 ```
     ⊟1
     JMP 20  [START HERE
+    0       [CLEAR LOCATION 2 - X COORDINATE
     ⊟15
     RCG     [EXIT HERE
     7|300   [TO LAP6
     ⊟20
     CLR     [CLEAR ACCUMULATOR - Y COORDINATE
-    STC 1   [CLEAR LOCATION 1 - X COORDINATE
-#1A DIS i 1 [PLOT A POINT ON SCOPE 0 AND ADVANCE X
+#1A DIS i 2 [PLOT A POINT ON SCOPE 0 AND ADVANCE X
     KST     [CHECK WHETHER KEY STRUCK
     JMP 1A  [NO? LOOP
     KBD     [YES? CONSUME
