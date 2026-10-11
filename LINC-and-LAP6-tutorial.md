@@ -27,9 +27,9 @@ LAP6 can store documents on a tape, called _a file_.  Documents in the _file_ ar
 
 <kbd>Enter</kbd> is called <kbd>EOL</kbd>, and is used to end lines and terminate command.  To issue a LAP6 command, first type <kbd>CASE</kbd> <kbd>EOL</kbd>, which is META.  For convenience you can also type <kbd>Alt</kbd> on the emulator.
 
-To move to a line, type <kbd>META</kbd> and then the line number, terminated by <kbd>EOL</kbd>.  To move up and down by pages, type <kbd>CASE</kbd> <kbd>Q</kbd> and <kbd>CASE</kbd> <kbd>0</kbd>, or <kbd>PageUp</kbd> and <kbd>PageDown</kbd> for convenience.  To move by lines, type <kbd>CASE</kbd> <kbd>W</kbd> and <kbd>CASE</kbd> <kbd>1</kbd>, or <kbd>Up</kbd> and <kbd>Down</kbd>.
+To move to a line, type META and then the line number, terminated by <kbd>EOL</kbd>.  To move up and down by pages, type <kbd>CASE</kbd> <kbd>Q</kbd> and <kbd>CASE</kbd> <kbd>0</kbd>, or <kbd>PageUp</kbd> and <kbd>PageDown</kbd> for convenience.  To move by lines, type <kbd>CASE</kbd> <kbd>W</kbd> and <kbd>CASE</kbd> <kbd>1</kbd>, or <kbd>Up</kbd> and <kbd>Down</kbd>.
 
-Important meta commands:
+Important META commands:
 - DX (unit) - display file index.
 - AM file,unit - add (append) manuscript to the editor.
 - SM file,unit - save manuscript to a file (tape).
@@ -37,7 +37,7 @@ Important meta commands:
 - LO (file,unit) - load and run the latest converted program, or the specified entry.
 - SB file,unit - take the latest converted program and save binary into the specified entry.
 
-Any meta command that accesses a tape will take a long time.  A real LINC machine would provide feedback from spinning tape drives, but the emulator doesn't have those.  But it does have the speaker, which can play data from the S address register if you type to SIMH `SET MUS ENABLED S10`.  LAP6 will buzz when accessing the tape, and trill when it passes over tape blocks.  If you type `SET MUS SCOPE` a window pops up and displays the audio signal.
+Any META command that accesses a tape will take a long time.  A real LINC machine would provide feedback from spinning tape drives, but the emulator doesn't have those.  But it does have the speaker, which can play data from the S address register if you type to SIMH `SET MUS ENABLED S10`.  LAP6 will buzz when accessing the tape, and trill when it passes over tape blocks.  If you type `SET MUS SCOPE` a window pops up and displays the audio signal.
 
 Program call and return conventions:
 - A program LO-aded from LAP6 will be started from location 1.  It should probably jump from there to address 20, which is the normal starting address for most programs.
@@ -62,6 +62,6 @@ A simple "hello line" program would be:
     JMP 15  [EXIT
 ```
 
-To assemble this, type <kbd>META</kbd> CV.  This will will first load the assembler from tape, so be patient.  When done, it will display errors if any (none if you typed it right), memory allocations, and a symbol table.  Press <kbd>EOL</kbd> to advance and get back to the manuscript.  To run it, type <kbd>META</kbd> `LO`.  It should display a horizontal line across the middle of the CRT.  Type any key to exit.
+To assemble this, type `META CV`.  This will will first load the assembler from tape, so be patient.  When done, it will display errors if any (none if you typed it right), memory allocations, and a symbol table.  Press <kbd>EOL</kbd> to advance and get back to the manuscript.  To run it, type `META LO`.  It should display a horizontal line across the middle of the CRT.  Type any key to exit.
 
-To play music, type to SIMH `SET MUS ENABLED Z0` to have the emulator play sound from the Z register.  A specially prepared tape (music.linc) should be mounted and started from drive 1.  A music data tape (music0.linc) should be mounted on drive 0.  LAP6 will start normally.  The file has manuscripts with music notation.  To play an entry, <kbd>F2</kbd> clear the current manuscript if necessary, <kbd>META</kbd> AM load a manuscript, and type <kbd>META</kbd> FM.  The <kbd>META</kbd> F command runs code from block 317, receiving the next character after F.  On the music tape, it holds a program to handle music.  <kbd>META</kbd> FM is for converting the current manuscript and then playing the result.  <kbd>META</kbd> FP will play the latest converted music.  Type any key to exit back to LAP6.
+To play music, type to SIMH `SET MUS ENABLED Z0` to have the emulator play sound from the Z register.  A specially prepared tape (music.linc) should be mounted and started from drive 1.  A music data tape (music0.linc) should be mounted on drive 0.  LAP6 will start normally.  The file has manuscripts with music notation.  To play an entry, <kbd>F2</kbd> clear the current manuscript if necessary, `META AM` load a manuscript, and type `META FM`.  The `META F` command runs code from block 317, receiving the next character after F.  On the music tape, it holds a program to handle music.  `META FM` is for converting the current manuscript and then playing the result.  `META FP` will play the latest converted music.  Type any key to exit back to LAP6.
