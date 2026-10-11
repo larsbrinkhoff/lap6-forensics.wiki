@@ -20,7 +20,7 @@ This is the original LINC keyboard.
 <img width="795" height="379" alt="image" src="https://github.com/user-attachments/assets/44551555-083a-4f50-8802-b7be38d28b77" />
 
 The emulators maps the LINC keys onto corresponding keys on a standard PC keyboard like this.  Note that symbols that are unshifted on a PC keyboard may need CASE to type on the emulator.
-<img width="596" height="266" alt="image" src="https://github.com/user-attachments/assets/1a16b92d-1290-4590-b4f9-67924c9d6e18" />
+<img width="875" height="352" alt="image" src="https://github.com/user-attachments/assets/99a6c7f9-8942-4354-b48d-4aefeb054359" />
 
 To move to a line, type META and then the line number, terminated by EOL.  To move up and down by pages, type CASE Q and CASE 0, or PageUp and PageDown for convenience.  To move by lines, type CASE W and CASE 1, or Arrow Up and Arrow Down.
 
