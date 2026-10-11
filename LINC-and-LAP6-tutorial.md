@@ -1,5 +1,6 @@
 Prerequisites:
 - What is the LINC? https://gunkies.org/wiki/LINC
+- What is LAP6?  It's the _LINC Assembly Program 6_, which is a set of software tools all rolled into one: operating system, text editor, assembler, file system, tape utilities, and document printing.  It was written by Mary Allen Wilkes.
 - Emulator: https://github.com/open-simh/simh  
   Or https://github.com/larsbrinkhoff/open-simh for new development.  
   As of now, there is a pull request with many improvements: https://github.com/open-simh/simh/pull/583  
@@ -7,7 +8,7 @@ Prerequisites:
 - Documentation: http://bitsavers.org/pdf/washingtonUniversity/linc
 - Tapes: https://github.com/larsbrinkhoff/lap6-forensics/tree/master/tapes
 
-To start LAP6, mount a tape on drive 0 with LAP6 starting from block 300, and type `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing DO.
+To start LAP6, mount a tape on drive 0 with LAP6 starting from block 300, and type `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing <kbd>DO</kbd>.
 
 Once LAP6 has started, a line editor is entered.  Most keys add text to the current line.  DEL (or Backspace) deletes the entire line.
 
@@ -21,7 +22,7 @@ This is the original LINC keyboard.
 The emulators maps the LINC keys onto corresponding keys on a standard PC keyboard like this.  Note that symbols that are unshifted on a PC keyboard may need CASE to type on the emulator.
 <img width="875" height="352" alt="image" src="https://github.com/user-attachments/assets/99a6c7f9-8942-4354-b48d-4aefeb054359" />
 
-LAP6 can store documents on a tape, called "a file".  Documents in the "file" are called "entries".  An entry can have a name up to eight characters.  An entry can have both a "manuscript" (text) and a "binary" (program code).
+LAP6 can store documents on a tape, called _a file_.  Documents in the _file_ are called _entries_.  An entry can have a name up to eight characters.  An entry can have both a _manuscript_ (text) and a _binary_ (program code).  A fixed block on the tape holds the list of all entries, called the _file index_.
 
 Enter is called EOL, and is used to end lines and terminate command.  To issue a LAP6 command, first type CASE EOL, which is META.  For convenience you can also type Alt.
 
