@@ -12,19 +12,17 @@ To restart LAP6 and erase all text, press F2 which is a shortcut for pushing STA
 
 To type any "upper case" character, first type CASE which is mapped to Shift.
 
-Enter is called EOL.
-
-To issue a LAP6 command, first type CASE EOL, which is META.  For convenience you can also type Alt.
-
 This is the original LINC keyboard.
 <img width="795" height="379" alt="image" src="https://github.com/user-attachments/assets/44551555-083a-4f50-8802-b7be38d28b77" />
 
 The emulators maps the LINC keys onto corresponding keys on a standard PC keyboard like this.  Note that symbols that are unshifted on a PC keyboard may need CASE to type on the emulator.
 <img width="875" height="352" alt="image" src="https://github.com/user-attachments/assets/99a6c7f9-8942-4354-b48d-4aefeb054359" />
 
-To move to a line, type META and then the line number, terminated by EOL.  To move up and down by pages, type CASE Q and CASE 0, or PageUp and PageDown for convenience.  To move by lines, type CASE W and CASE 1, or Arrow Up and Arrow Down.
-
 LAP6 can store documents on a tape, called "a file".  Documents in the "file" are called "entries".  An entry can have a name up to eight characters.  An entry can have both a "manuscript" (text) and a "binary" (program code).
+
+Enter is called EOL, and is used to end lines and terminate command.  To issue a LAP6 command, first type CASE EOL, which is META.  For convenience you can also type Alt.
+
+To move to a line, type META and then the line number, terminated by EOL.  To move up and down by pages, type CASE Q and CASE 0, or PageUp and PageDown for convenience.  To move by lines, type CASE W and CASE 1, or Arrow Up and Arrow Down.
 
 Important meta commands:
 - DX (unit) - display file index.
