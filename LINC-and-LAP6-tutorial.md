@@ -23,7 +23,7 @@ This is the original LINC keyboard.
 The emulators maps the LINC keys onto corresponding keys on a standard PC keyboard like this.  Note that symbols that are unshifted on a PC keyboard may need <kbd>CASE</kbd> to type on the emulator.  
 <img width="875" height="352" alt="image" src="https://github.com/user-attachments/assets/99a6c7f9-8942-4354-b48d-4aefeb054359" />
 
-LAP6 can store documents on a tape, called _a file_.  Documents in the _file_ are called _entries_.  An entry can have a name up to eight characters.  An entry can have both a _manuscript_ (text) and a _binary_ (program code).  A fixed block on the tape holds the list of all entries, called the _file index_.
+LAP6 can store documents on a tape, called _a file_.  Documents in the _file_ are called _entries_.  An entry can have a name up to eight characters.  An entry can have both a _manuscript_ (text) and a _binary_ (program code).  Two fixed blocks 426-427 on the tape holds the directory of all entries, called the _file index_.
 
 <kbd>Enter</kbd> is called <kbd>EOL</kbd>, and is used to end lines and terminate command.  To issue a LAP6 command, first type <kbd>CASE</kbd> <kbd>EOL</kbd>, which is META.  For convenience you can also type <kbd>Alt</kbd> on the emulator.
 
