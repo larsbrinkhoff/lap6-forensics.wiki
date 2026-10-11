@@ -1,3 +1,5 @@
+So you want to play with a LINC computer?  Good for you!  It combines the charm of a lights-and-switches minicomputer with the immediate accessibility of a home computer.  It comes standard with many useful and fun peripherals, and has a wide bank of I/O capabilities like a microcontroller.
+
 Prerequisites:
 - What is the LINC? https://gunkies.org/wiki/LINC
 - What is LAP6?  It's the _LINC Assembly Program version 6_, which is a set of software tools all rolled into one: operating system, text editor, assembler, file system, tape utilities, and document printing.  It was written by Mary Allen Wilkes.
@@ -64,5 +66,7 @@ A simple "hello line" program would be:
 ```
 
 To assemble this, type `META CV`.  This will will first load the assembler from tape, so be patient.  When done, it will display errors if any (none if you typed it right), memory allocations, and a symbol table.  Press <kbd>EOL</kbd> to advance and get back to the manuscript.  To run it, type `META LO`.  It should display a horizontal line across the middle of the CRT.  Type any key to exit.
+
+It's easy to make a tiny mistake, leaving you with a blank screen and no indication what's going on.  The front panel lights would have been good to have in this situation.  Fortunately there is an equivalent in the SIMH command line.  You can type <kbd>Control</kbd>+<kbd>E</kbd> (the standard SIMH break key) to stop the simulation and examine the machine state.  Is P pointing to a reasonable instruction address?  Type `EXAMINE -M 0-25` to see if the instructions there match what you typed.
 
 To play music, type to SIMH `SET MUS ENABLED Z0` to have the emulator play sound from the Z register.  A specially prepared tape (music.linc) should be mounted and started from drive 1.  A music data tape (music0.linc) should be mounted on drive 0.  LAP6 will start normally.  The file has manuscripts with music notation.  To play an entry, <kbd>F2</kbd> clear the current manuscript if necessary, `META AM` load a manuscript, and type `META FM`.  The `META F` command runs code from block 317, receiving the next character after F.  On the music tape, it holds a program to handle music.  `META FM` is for converting the current manuscript and then playing the result.  `META FP` will play the latest converted music.  Type any key to exit back to LAP6.
