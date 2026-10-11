@@ -9,7 +9,7 @@ Prerequisites:
   As of now, there is a pull request with many improvements: https://github.com/open-simh/simh/pull/583  
   And a branch with experimental updates: https://github.com/larsbrinkhoff/open-simh/tree/lars/linc-addon
 - Documentation: http://bitsavers.org/pdf/washingtonUniversity/linc
-- Tapes: https://github.com/larsbrinkhoff/lap6-forensics/tree/master/tapes
+- Tape images: https://github.com/larsbrinkhoff/lap6-forensics/tree/master/tapes
 
 To start LAP6, mount a tape on drive 0 with LAP6 conventionally starting from block 300.  You do this by typing to SIMH `ATTACH TAPE0 ...`, and then `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing the button <kbd>DO</kbd>.  On the emulator this can also be done with the commands `SET LSW 0701`, `SET RSW 7300`, and `DO`.
 
