@@ -10,7 +10,7 @@ Prerequisites:
 - Documentation: http://bitsavers.org/pdf/washingtonUniversity/linc
 - Tape images: https://github.com/larsbrinkhoff/lap6-forensics/tree/master/tapes
 
-The LINC has a CRT display, a keyboard, a speaker, two tape drives, and an operator panel with lights, switches, and buttons.  The memory was originally 1K 12-bit words; hence a _quarter_ is 256 words which is also the size of a tape block.  Later the memory was expanded to 2K, but program code can only execute in the lower 1K.
+The LINC has a CRT display, a keyboard, a speaker, two tape drives, and an operator panel with lights, switches, and buttons.  The memory was originally 1K 12-bit words; hence a _quarter_ is 256 words which is also the size of a tape block.  Later the memory was expanded to 2K, but a quarter is still the same size and program code can only execute in the lower 1K.
 
 To start LAP6, mount a tape on drive 0 with LAP6 conventionally starting from block 300.  You do this by typing to SIMH `ATTACH TAPE0 ...`, and then `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing the button <kbd>DO</kbd>.  On the emulator this can also be done with the commands `SET LSW 0701`, `SET RSW 7300`, and `DO`.
 
