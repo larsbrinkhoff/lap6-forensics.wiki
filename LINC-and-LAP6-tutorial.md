@@ -19,9 +19,8 @@ To issue a LAP6 command, first type CASE EOL, which is META.  For convenience yo
 This is the original LINC keyboard.
 <img width="795" height="379" alt="image" src="https://github.com/user-attachments/assets/44551555-083a-4f50-8802-b7be38d28b77" />
 
-The emulators maps the LINC keys onto corresponding keys on a standard PC keyboard like this.
-<img width="596" height="266" alt="image" src="https://github.com/user-attachments/assets/dcc0b85c-f5c3-487e-8453-0f73cb47be81" />
-
+The emulators maps the LINC keys onto corresponding keys on a standard PC keyboard like this.  Note that symbols that are unshifted on a PC keyboard may need CASE to type on the emulator.
+<img width="596" height="266" alt="image" src="https://github.com/user-attachments/assets/1a16b92d-1290-4590-b4f9-67924c9d6e18" />
 
 To move to a line, type META and then the line number, terminated by EOL.  To move up and down by pages, type CASE Q and CASE 0, or PageUp and PageDown for convenience.  To move by lines, type CASE W and CASE 1, or Arrow Up and Arrow Down.
 
