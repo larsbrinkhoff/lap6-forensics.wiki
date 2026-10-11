@@ -11,7 +11,7 @@ To start LAP6, mount a tape on drive 0 with LAP6 starting from block 300, and ty
 
 Once LAP6 has started, a line editor is entered.  Most keys add text to the current line.  DEL (or Backspace) deletes the entire line.
 
-To restart LAP6 and erase all text, press F2 which is a shortcut for pushing START 20.
+To restart LAP6 and erase all text, press F2 which is a shortcut for pushing START 20.  Note, you can only do this in the text editor ("manuscript display"), because in other circumstances something else will be loaded at address 20.
 
 To type any "upper case" character, first type CASE which is mapped to Shift.
 
