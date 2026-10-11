@@ -1,6 +1,8 @@
 Prerequisites:
 - What is the LINC? https://gunkies.org/wiki/LINC
 - The LINC has a CRT display, a keyboard, a speaker, two tape drives, and an operator panel with lights, switches, and buttons.
+  The memory was originally 1K 12-bit words; hence a "quarter" is 256 which is also a tape block.  Later the memory was expanded to 2K,
+  but program code can only execute in the lower 1K.
 - What is LAP6?  It's the _LINC Assembly Program 6_, which is a set of software tools all rolled into one: operating system, text editor, assembler, file system, tape utilities, and document printing.  It was written by Mary Allen Wilkes.
 - Emulator based on SIMH: https://github.com/open-simh/simh  
   Or https://github.com/larsbrinkhoff/open-simh for new development.  
