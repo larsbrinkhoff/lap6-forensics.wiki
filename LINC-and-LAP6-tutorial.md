@@ -9,18 +9,18 @@ Prerequisites:
 - Documentation: http://bitsavers.org/pdf/washingtonUniversity/linc
 - Tapes: https://github.com/larsbrinkhoff/lap6-forensics/tree/master/tapes
 
-To start LAP6, mount a tape on drive 0 with LAP6 conventionally starting from block 300.  You do this by typing to SIMH `ATTACH TAPE0 ...`, and then `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing the button <kbd>DO</kbd>.  On the emulator this can also be done with `SET LSW 0701`, `SET RSW 7300`, and `DO`.
+To start LAP6, mount a tape on drive 0 with LAP6 conventionally starting from block 300.  You do this by typing to SIMH `ATTACH TAPE0 ...`, and then `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing the button <kbd>DO</kbd>.  On the emulator this can also be done with the commands `SET LSW 0701`, `SET RSW 7300`, and `DO`.
 
-Once LAP6 has started, a line editor is entered.  Most keys add text to the current line.  <kbd>Del</kbd> (also mapped from <kbd>Backspace<kbd>) deletes the entire line.
+Once LAP6 has started, a line editor is entered.  Most keys add text to the current line.  <kbd>Del</kbd> (also mapped from <kbd>Backspace</kbd>) deletes the entire line.
 
-To restart LAP6 and erase all text, press <kbd>F2</kbd> which is a shortcut for pushing <kbd>START 20</kbd>.  Note, you can only do this in the text editor ("manuscript display"), because in other circumstances something else will be loaded at address 20.
+To restart LAP6 and erase all text, press <kbd>F2</kbd> which is a shortcut for pushing the button <kbd>START 20</kbd>.  Note, you can only do this in the text editor ("manuscript display"), because in other circumstances something else will be loaded at address 20.
 
 To type any "upper case" character, first type <kbd>CASE</kbd> which is mapped to <kbd>Shift</kbd>.
 
-This is the original LINC keyboard.
+This is the original LINC keyboard.  
 <img width="795" height="379" alt="image" src="https://github.com/user-attachments/assets/44551555-083a-4f50-8802-b7be38d28b77" />
 
-The emulators maps the LINC keys onto corresponding keys on a standard PC keyboard like this.  Note that symbols that are unshifted on a PC keyboard may need <kbd>CASE</kbd> to type on the emulator.
+The emulators maps the LINC keys onto corresponding keys on a standard PC keyboard like this.  Note that symbols that are unshifted on a PC keyboard may need <kbd>CASE</kbd> to type on the emulator.  
 <img width="875" height="352" alt="image" src="https://github.com/user-attachments/assets/99a6c7f9-8942-4354-b48d-4aefeb054359" />
 
 LAP6 can store documents on a tape, called _a file_.  Documents in the _file_ are called _entries_.  An entry can have a name up to eight characters.  An entry can have both a _manuscript_ (text) and a _binary_ (program code).  A fixed block on the tape holds the list of all entries, called the _file index_.
@@ -62,6 +62,6 @@ A simple "hello line" program would be:
     JMP 15  [EXIT
 ```
 
-To assemble this, type <kbd>META</kbd> CV.  This will will first load the assembler from tape, so be patient.  When done, it will display errors if any (none if you typed it right), memory allocations, and a symbol table.  Press <kbd>EOL</kbd> to advance and get back to the manuscript.  To run it, type `LO`.  It should display a horizontal line across the middle of the CRT.  Type any key to exit.
+To assemble this, type <kbd>META</kbd> CV.  This will will first load the assembler from tape, so be patient.  When done, it will display errors if any (none if you typed it right), memory allocations, and a symbol table.  Press <kbd>EOL</kbd> to advance and get back to the manuscript.  To run it, type <kbd>META</kbd> `LO`.  It should display a horizontal line across the middle of the CRT.  Type any key to exit.
 
 To play music, type to SIMH `SET MUS ENABLED Z0` to have the emulator play sound from the Z register.  A specially prepared tape (music.linc) should be mounted and started from drive 1.  A music data tape (music0.linc) should be mounted on drive 0.  LAP6 will start normally.  The file has manuscripts with music notation.  To play an entry, <kbd>F2</kbd> clear the current manuscript if necessary, <kbd>META</kbd> AM load a manuscript, and type <kbd>META</kbd> FM.  The <kbd>META</kbd> F command runs code from block 317, receiving the next character after F.  On the music tape, it holds a program to handle music.  <kbd>META</kbd> FM is for converting the current manuscript and then playing the result.  <kbd>META</kbd> FP will play the latest converted music.  Type any key to exit back to LAP6.
