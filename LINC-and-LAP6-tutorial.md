@@ -41,6 +41,9 @@ Important META commands:
 - LO (file,unit) - load and run the latest converted program, or the specified entry.
 - SB file,unit - take the latest converted program and save binary into the specified entry.
 
+This is the file index on a tape with the LAP6 manuscripts.  There are only M type entries, because there are no binaries on this tape.  
+<img width="413" height="347" alt="image" src="https://github.com/user-attachments/assets/5dd37086-6981-4430-8dd9-2cc7fe0d8019" />
+
 Any META command that accesses a tape will take a long time.  A real LINC machine would provide feedback from spinning tape drives, but the emulator doesn't have those.  But it does have the speaker, which can play data from the S address register if you type to SIMH `SET MUS ENABLED S10`.  LAP6 will buzz when accessing the tape, and trill when it passes over tape blocks.  If you type `SET MUS SCOPE` a window pops up and displays the audio signal.
 
 Program call and return conventions:
