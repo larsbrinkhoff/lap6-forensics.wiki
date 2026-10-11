@@ -1,6 +1,9 @@
 Prerequisites:
 - What is the LINC? https://gunkies.org/wiki/LINC
-- Emulator: https://github.com/open-simh/simh (or https://github.com/larsbrinkhoff/open-simh for new development)
+- Emulator: https://github.com/open-simh/simh
+- Pr https://github.com/larsbrinkhoff/open-simh for new development)
+  As of now, there is a pull request with many improvements: https://github.com/open-simh/simh/pull/583
+  And a branch with experimental updates: https://github.com/larsbrinkhoff/open-simh/tree/lars/linc-addon
 - Documentation: http://bitsavers.org/pdf/washingtonUniversity/linc
 - Tapes: https://github.com/larsbrinkhoff/lap6-forensics/tree/master/tapes
 
