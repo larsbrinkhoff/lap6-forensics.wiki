@@ -29,7 +29,7 @@ The emulators maps the LINC keys onto corresponding keys on a standard PC keyboa
 
 LAP6 can store documents on a tape, called _a file_.  Documents in the _file_ are called _entries_.  An entry can have a name up to eight characters.  An entry can have both a _manuscript_ (text) and a _binary_ (program code).  Two fixed blocks 426-427 on the tape holds the directory of all entries, called the _file index_.
 
-<kbd>Enter</kbd> is called <kbd>EOL</kbd>, and is used to end lines and terminate command.  To issue a LAP6 command, first type <kbd>CASE</kbd> <kbd>EOL</kbd>, which is META.  For convenience you can also type <kbd>Alt</kbd> on the emulator.
+<kbd>Enter</kbd> is called <kbd>EOL</kbd>, and is used to end lines and terminate command.  To issue a LAP6 command, first type <kbd>CASE</kbd> <kbd>EOL</kbd>, which is META.  For convenience you can also type <kbd>Alt</kbd> on the emulator.  LAP6 will display a right arrow at the bottom of the display to indicate it's ready to accept a command.
 
 To move to a line, type META and then the line number, terminated by <kbd>EOL</kbd>.  To move up and down by pages, type <kbd>CASE</kbd> <kbd>Q</kbd> and <kbd>CASE</kbd> <kbd>0</kbd>, or <kbd>PageUp</kbd> and <kbd>PageDown</kbd> for convenience.  To move by lines, type <kbd>CASE</kbd> <kbd>W</kbd> and <kbd>CASE</kbd> <kbd>1</kbd>, or <kbd>Up</kbd> and <kbd>Down</kbd>.
 
@@ -61,7 +61,7 @@ A simple "hello line" program would be:
     7|300   [TO LAP6
     ⊟20
     CLR     [CLEAR ACCUMULATOR - Y COORDINATE
-    STA 1   [CLEAR LOCATION 1 - X COORDINATE
+    STC 1   [CLEAR LOCATION 1 - X COORDINATE
 #1A DIS i 1 [PLOT A POINT ON SCOPE 0 AND ADVANCE X
     KST     [CHECK WHETHER KEY STRUCK
     JMP 1A  [NO? LOOP
