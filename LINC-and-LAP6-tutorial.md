@@ -84,7 +84,7 @@ The LINC programming model looks something like this.
 
 Light green boxes means "new" features added in the final 1965 design.  Light blue means internal registers.
 
-A is the accumulator through which all arithmetic and logic operations are done.  L is the link bit, which is essentially the carry out of A.
+A is the accumulator through which all arithmetic and logic operations are done.  L is the link bit, which is essentially the carry out of A.  Z is an auxiliary register which holds the low result of a multiplication, character data for display, and bits shifted left out of A.  OVF indicates addition overflow.  IEN is interrupt enable.
 
 P is also called the Instruction Location (IL) and is the code address currently executing.  C is the control register which holds the current instruction.
 
@@ -93,3 +93,5 @@ S is the memory address register, and B is the memory buffer.  Any time the comp
 R holds the current state of six digital relay outputs.  One of the relays can be attached to a Teletype and used for printing.
 
 There are three banks of switches: 12 left switches, 12 right switches, and 6 sense switches.  The left and right switches can be read into A.  The sense switches can be used in skip instructions.
+
+Some instructions have a four-bit field which can be used to address the first sixteen locations in memory for various purposes.  The P register is only 10 bits wide, so only the low 1K can be used for code.  The address space is divided into eight quarters; for tape data transfers, a quarter is specified as the target or source.
