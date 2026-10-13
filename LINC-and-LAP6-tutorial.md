@@ -80,4 +80,16 @@ You may want to save your masterpiece with `META SM HELLO,0`.  To assemble this,
 It's easy to make a tiny mistake, leaving you with a blank screen and no indication what's going on.  The front panel lights would have been good to have in this situation.  Fortunately there is an equivalent in the SIMH command line.  You can type <kbd>Control</kbd>+<kbd>E</kbd> (the standard SIMH break key) to stop the simulation and examine the machine state.  Type `EXAMINE P` to check whether P is pointing to a reasonable instruction address.  Type `EXAMINE -M 0-25` to see if the instructions there match what you typed.
 
 The LINC programming model looks something like this.
-<img width="1280" height="700" alt="LINC programming model" src="https://github.com/user-attachments/assets/9cfa2b9b-44d9-416b-95f6-7eaf476c9ab8" />
+<img width="1280" height="650" alt="LINC programming model" src="https://github.com/user-attachments/assets/9cfa2b9b-44d9-416b-95f6-7eaf476c9ab8" />
+
+Light green boxes means "new" features added in the final 1965 design.  Light blue means internal registers.
+
+A is the accumulator through which all arithmetic and logic operations are done.  L is the link bit, which is essentially the carry out of A.
+
+P is also called the Instruction Location (IL) and is the code address currently executing.  C is the control register which holds the current instruction.
+
+S is the memory address register, and B is the memory buffer.  Any time the computer is accessing memory, the address and data goes through these two registers.
+
+R holds the current state of six digital relay outputs.  One of the relays can be attached to a Teletype and used for printing.
+
+There are three banks of switches: 12 left switches, 12 right switches, and 6 sense switches.  The left and right switches can be read into A.  The sense switches can be used in skip instructions.
