@@ -80,4 +80,4 @@ You may want to save your masterpiece with `META SM HELLO,0`.  To assemble this,
 It's easy to make a tiny mistake, leaving you with a blank screen and no indication what's going on.  The front panel lights would have been good to have in this situation.  Fortunately there is an equivalent in the SIMH command line.  You can type <kbd>Control</kbd>+<kbd>E</kbd> (the standard SIMH break key) to stop the simulation and examine the machine state.  Type `EXAMINE P` to check whether P is pointing to a reasonable instruction address.  Type `EXAMINE -M 0-25` to see if the instructions there match what you typed.
 
 The LINC programming model looks something like this.
-<img width="1280" height="820" alt="bild" src="https://github.com/user-attachments/assets/9cfa2b9b-44d9-416b-95f6-7eaf476c9ab8" />
+<img width="1280" height="700" alt="LINC programming model" src="https://github.com/user-attachments/assets/9cfa2b9b-44d9-416b-95f6-7eaf476c9ab8" />
