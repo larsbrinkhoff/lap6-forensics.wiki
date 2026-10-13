@@ -82,13 +82,13 @@ It's easy to make a tiny mistake, leaving you with a blank screen and no indicat
 The LINC programming model looks something like this.
 <img width="1280" height="650" alt="LINC programming model" src="https://github.com/user-attachments/assets/9cfa2b9b-44d9-416b-95f6-7eaf476c9ab8" />
 
-Light green boxes means "new" features added in the final 1965 design.  Light blue means internal registers.
+Light green boxes mean "new" features added in the final 1965 design.  Light blue means internal registers.
 
 A is the accumulator through which all arithmetic and logic operations are done.  L is the link bit, which is essentially the carry out of A.  Z is an auxiliary register which holds the low result of a multiplication, character data for display, and bits shifted left out of A.  OVF indicates addition overflow.  IEN is interrupt enable.
 
 P is also called the Instruction Location (IL) and is the code address currently executing.  C is the control register which holds the current instruction.
 
-S is the memory address register, and B is the memory buffer.  Any time the computer is accessing memory, the address and data goes through these two registers.
+S is the memory address register, and B is the memory buffer.  Any time the computer is accessing memory, the address and data go through these two registers.
 
 R holds the current state of six digital relay outputs.  One of the relays can be attached to a Teletype and used for printing.
 
