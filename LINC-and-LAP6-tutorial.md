@@ -88,7 +88,7 @@ A is the accumulator through which all arithmetic and logic operations are done.
 
 P is also called the Instruction Location (IL) and is the code address currently executing.  C is the control register which holds the current instruction.
 
-S is the memory address register, and B is the memory buffer.  Any time the computer is accessing memory, the address and data go through these two registers.
+S is the memory address register, and B is the memory buffer.  Any time the computer is accessing memory, the address and data go through these two registers.  S is 12 bits wide, but only 11 are used for addressing.  The most significant bit is used in half word instructions to select which half to use.
 
 R holds the current state of six digital relay outputs.  One of the relays can be attached to a Teletype and used for printing.
 
