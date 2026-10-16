@@ -13,9 +13,13 @@ Prerequisites:
 Wilkes writing LAP on a LINC at her parent's home.
 <img width="670" height="705" alt="image" src="https://github.com/user-attachments/assets/4770c293-738a-4ab6-8e39-c5400653a9e5" />
 
+## Computer components
+
 The LINC has a CRT display, a keyboard, a speaker, two tape drives, and an operator panel with lights, switches, and buttons.  The memory was originally 1K 12-bit words; hence a _quarter_ is 256 words which is also the size of a tape block.  Later the memory was expanded to 2K, but a quarter is still the same size and program code can only execute in the lower 1K.
 
 <img width="1164" height="579" alt="image" src="https://github.com/user-attachments/assets/f1eed877-5a42-4248-85dc-fb16f9ab7750" />
+
+## Starting LAP6
 
 To start LAP6, mount a tape on drive 0 with LAP6 conventionally starting from block 300.  You do this by typing to SIMH `ATTACH TAPE0 ...`, and then `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing the button <kbd>DO</kbd>.  On the emulator this can also be done with the commands `SET LSW 0701`, `SET RSW 7300`, and `DO`.
 
@@ -23,6 +27,8 @@ Once LAP6 has started, a line editor is entered.  Most keys add text to the curr
 <img width="510" height="261" alt="image" src="https://github.com/user-attachments/assets/368bd942-245d-44d6-8b55-ee8745e7e3ae" />
 
 To restart LAP6 and erase all text, press <kbd>F2</kbd> which is a shortcut for pushing the button <kbd>START 20</kbd>.  Note, you can only do this in the text editor ("manuscript display"), because in other circumstances something else will be loaded at address 20.
+
+## The Soroban keyboard
 
 To type any "upper case" character, first type <kbd>CASE</kbd> which is mapped to <kbd>Shift</kbd>.
 
@@ -35,7 +41,11 @@ The emulators maps the LINC keys onto corresponding keys on a standard PC keyboa
 LAP6 can store documents on a tape, called _a file_.  Documents in the _file_ are called _entries_.  An entry can have a name up to eight characters.  An entry can have both a _manuscript_ (text) and a _binary_ (program code).  Two fixed blocks 426-427 on the tape holds the directory of all entries, called the _file index_.  This is the file index on a tape with the LAP6 manuscripts.  There are only M type entries, because there are no binaries on this tape.  
 <img width="413" height="347" alt="image" src="https://github.com/user-attachments/assets/5dd37086-6981-4430-8dd9-2cc7fe0d8019" />
 
-<kbd>Enter</kbd> is called <kbd>EOL</kbd>, and is used to end lines and terminate command.  To issue a LAP6 command, first type <kbd>CASE</kbd> <kbd>EOL</kbd>, which is META.  For convenience you can also type <kbd>Alt</kbd> on the emulator.  LAP6 will display a right arrow 🡒 at the bottom of the display to indicate it's ready to accept a command.
+<kbd>Enter</kbd> is called <kbd>EOL</kbd>, and is used to end lines and terminate command.
+
+## Meta commands
+
+To issue a LAP6 command, first type <kbd>CASE</kbd> <kbd>EOL</kbd>, which is META.  For convenience you can also type <kbd>Alt</kbd> on the emulator.  LAP6 will display a right arrow 🡒 at the bottom of the display to indicate it's ready to accept a command.
 
 To move to a line, type META and then the line number, terminated by <kbd>EOL</kbd>.  To move up and down by pages, type <kbd>CASE</kbd> <kbd>Q</kbd> and <kbd>CASE</kbd> <kbd>0</kbd>, or <kbd>PageUp</kbd> and <kbd>PageDown</kbd> for convenience.  To move by lines, type <kbd>CASE</kbd> <kbd>W</kbd> and <kbd>CASE</kbd> <kbd>1</kbd>, or <kbd>Up</kbd> and <kbd>Down</kbd>.
 
@@ -49,13 +59,18 @@ Important META commands:
 
 Any META command that accesses a tape will take a long time.  A real LINC machine would provide feedback from spinning tape drives, but the emulator doesn't have those.  But it does have the speaker, which can play data from the S address register if you type to SIMH `SET MUS ENABLED S10`.  LAP6 will buzz when accessing the tape, and trill when it passes over tape blocks.  If you type `SET MUS SCOPE` a window pops up and displays the audio signal.
 
+## Sound on the speaker
+
 To play music, type to SIMH `SET MUS ENABLED Z0` to have the emulator play sound from the Z register.  A specially prepared tape (music.linc) should be mounted and started from drive 1.  A music data tape (music0.linc) should be mounted on drive 0.  LAP6 will start normally.  The file has manuscripts with music notation.  To play an entry, <kbd>F2</kbd> clear the current manuscript if necessary, `META AM` load a manuscript, and type `META FM`.  The `META F` command runs code from block 317, receiving the next character after F.  On the music tape, it holds a program to handle music.  `META FM` is for converting the current manuscript and then playing the result.  `META FP` will play the latest converted music.  Type any key to exit back to LAP6.
 
-Program call and return conventions:
+## Program call and return conventions
+
 - A program LO-aded from LAP6 will be started from location 1.  It should probably jump from there to address 20, which is the normal starting address for most programs.
 - A program must exit back to LAP6 with an RCG 7|300 instruction at location 15-16.
 - Other than that, locations 1-17 normally don't have any code since they are frequently used as indirect address registers.  Location 0 is used to return from subroutines.
 - If a program exits by a key stroke detected with KST, it's prudent to consume it with KBD before jumping to 15.
+
+## A simple program example
 
 Here is a simple "hello line" program.  Make sure to make the "i" in there lower case, not upper case!  See the emulator keyboard above to find the lower case i.
 
@@ -78,6 +93,8 @@ Here is a simple "hello line" program.  Make sure to make the "i" in there lower
 You may want to save your masterpiece with `META SM HELLO,0`.  To assemble this, type `META CV`.  This will first load the assembler from tape, so be patient.  When done, it will display errors if any (none if you typed it right), memory allocations, and a symbol table.  Press <kbd>EOL</kbd> to advance and get back to the manuscript.  To run it, type `META LO`.  It should display a horizontal line across the middle of the CRT.  Type any key to exit.
 
 It's easy to make a tiny mistake, leaving you with a blank screen and no indication what's going on.  The front panel lights would have been good to have in this situation.  Fortunately there is an equivalent in the SIMH command line.  You can type <kbd>Control</kbd>+<kbd>E</kbd> (the standard SIMH break key) to stop the simulation and examine the machine state.  Type `EXAMINE P` to check whether P is pointing to a reasonable instruction address.  Type `EXAMINE -M 0-25` to see if the instructions there match what you typed.
+
+## Machine organization and programming model
 
 The LINC programming model looks something like this.
 <img width="1000" height="600" alt="bild" src="https://github.com/user-attachments/assets/a07fa1de-4ed7-4338-964b-943666f0f4e8" />
@@ -173,7 +190,7 @@ The tape unit is selected with u, which can be 0, 1, 4, or 5.  The i bit means t
 | WRI i u | Write tape block.                                          |
 | CHK i u | Check tape block.                                          |
 
-#### Indexing instructions.
+### Indexing instructions.
 
 The indexing group of instruction all locate the operand in the same way.  Three addressing mode uses indirect addressing.  One mode can pre-increment the address.
 
