@@ -96,6 +96,8 @@ There are three banks of switches: 12 left switches, 12 right switches, and 6 se
 
 Some instructions have a four-bit field which can be used to address the first sixteen locations in memory for various purposes.  The P register is only 10 bits wide, so only the low 1K can be used for code.  The address space is divided into eight quarters; for tape data transfers, a quarter is specified as the target or source.
 
+## Instruction set
+
 Arithmetic are done in one's complement, and bits are numbered from left to right.  Instruction formats are:
 <table>
   <tr>
@@ -111,6 +113,10 @@ Arithmetic are done in one's complement, and bits are numbered from left to righ
 <table>
 
 Where *"n"* means a four-bit small immediate number, *"i"* is a flag that is used in various different ways, *"α"* is a four-bit address into the low locations at 0-17, *"β"* is a four-bit address except 0 is treated specially, *"u"* is a tape drive unit, and *"x"* is a 10-bit address.
+
+### Miscellaneous, rotate, shift, ...
+
+In the three shift instructions ROL, ROR, and SRC, i means to include the link.  In OPR and KBD, i means to wait until the operation is done; without i, proceed immediately to next instruction.  In SAM, i means to proceed immediately to next instruction; without i, wait until the operation is done.  In SET, i means to treat the next location as the immediate value; without i next location holds the address of the value.  In DIS and XSK, i means to increment location α.
 
 | Instruction | Description                                            |
 | ------- | ---------------------------------------------------------- |
@@ -136,7 +142,10 @@ Where *"n"* means a four-bit small immediate number, *"i"* is a flag that is use
 | DIS i α | Display a point at coordinates specified by location *α* and the accumulator. |
 | XSK i α | Skip next instruction if location α is 1777.               |
 
-In the three shift instructions ROL, ROR, and SRC, i means to include the link.  In OPR and KBD, i means to wait until the operation is done; without i, proceed immediately to next instruction.  In SAM, i means to proceed immediately to next instruction; without i, wait until the operation is done.  In SET, i means to treat the next location as the immediate value; without i next location holds the address of the value.  In DIS and XSK, i means to increment location α.
+### Skip instructions
+
+Skipping means to skip the next instruction if some condition is met.
+In all skip instructions, i means to invert the skip condition.
 
 | Instruction | Description                                            |
 | ------- | ---------------------------------------------------------- |
@@ -149,7 +158,9 @@ In the three shift instructions ROL, ROR, and SRC, i means to include the link. 
 | ZZZ i   | Skip Z bit 0 is zero.                                      |
 | LZE i   | Skip if link is zero.                                      |
 
-In all skip instructions, i means to invert the skip condition.
+### Tape instructions
+
+The tape unit is selected with u, which can be 0, 1, 4, or 5.  The i bit means to keep the tape spinning when the instruction is done.
 
 | Instruction | Description                                            |
 | ------- | ---------------------------------------------------------- |
@@ -162,7 +173,17 @@ In all skip instructions, i means to invert the skip condition.
 | WRI i u | Write tape block.                                          |
 | CHK i u | Check tape block.                                          |
 
-Indexing instructions.
+#### Indexing instructions.
+
+The indexing group of instruction all locate the operand in the same way.  Three addressing mode uses indirect addressing.  One mode can pre-increment the address.
+
+| i   | β   | Effect                                                                 |
+| --- | --- | ---------------------------------------------------------------------- |
+| 0   |  0  | The next location has the address of the operand.                      |
+| 1   |  0  | The next location is the operand.                                      |
+| 0   | ≠0  | Location β has the address of the operand.                             |
+| 1   | ≠0  | First increment location β, then use it as the address of the operand. |
+
 | Instruction | Description                                            |
 | ------- | ---------------------------------------------------------- |
 | LDA i β | Load accumulator.                                          |
@@ -180,10 +201,3 @@ Indexing instructions.
 | BSE i β | Bit set.                                                   |
 | BCO i β | Bit complement.                                            |
 | DSC i β | Display character.                                         |
-
-| i   | β   | Effect                                                                 |
-| --- | --- | ---------------------------------------------------------------------- |
-| 0   |  0  | The next location has the address of the operand.                      |
-| 1   |  0  | The next location is the operand.                                      |
-| 0   | ≠0  | Location β has the address of the operand.                             |
-| 1   | ≠0  | First increment location β, then use it as the address of the operand. |
