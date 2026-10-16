@@ -96,7 +96,7 @@ There are three banks of switches: 12 left switches, 12 right switches, and 6 se
 
 Some instructions have a four-bit field which can be used to address the first sixteen locations in memory for various purposes.  The P register is only 10 bits wide, so only the low 1K can be used for code.  The address space is divided into eight quarters; for tape data transfers, a quarter is specified as the target or source.
 
-Instruction formats are:
+Arithmetic are done in one's complement, and bits are numbered from left to right.  Instruction formats are:
 <table>
   <tr>
     <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td>
@@ -110,7 +110,7 @@ Instruction formats are:
   <tr><td colspan="2">opcode</td><td colspan="10">x</td></tr>
 <table>
 
-Where *"n"* means a four-bit small immediate number, *"α"* is a four-bit address into the low locations at 0-17, *"β"* is a four-bit address except 0 is treated specially, and *"x"* is a 10-bit address.
+Where *"n"* means a four-bit small immediate number, *"α"* is a four-bit address into the low locations at 0-17, *"β"* is a four-bit address except 0 is treated specially, *"u"* is a tape drive unit, and *"x"* is a 10-bit address.
 
 | Instruction | Description                                            |
 | ------- | ---------------------------------------------------------- |
