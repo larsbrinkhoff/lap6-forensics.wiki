@@ -180,3 +180,10 @@ Indexing instructions.
 | BSE i β |                                                            |
 | BCO i β |                                                            |
 | DSC i β |                                                            |
+
+| i | β | Effect |
+| --- | --- | --- |
+| 0 | 0 | |
+| 0 | 1 | |
+| 1 | 0 | |
+| 1 | 1 | |
