@@ -181,9 +181,9 @@ Indexing instructions.
 | BCO i β |                                                            |
 | DSC i β |                                                            |
 
-| i | β | Effect |
-| --- | --- | --- |
-| 0 | 0 | |
-| 0 | 1 | |
-| 1 | 0 | |
-| 1 | 1 | |
+| i   | β   | Effect                                                                 |
+| --- | --- | ---------------------------------------------------------------------- |
+| 0   |  0  | The next location has the address of the operand.                      |
+| 1   |  0  | The next location is the operand.                                      |
+| 0   | ≠0  | Location β has the address of the operand.                             |
+| 1   | ≠0  | First increment location β, then use it as the address of the operand. |
