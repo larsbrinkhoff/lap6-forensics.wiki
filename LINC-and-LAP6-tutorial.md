@@ -30,6 +30,7 @@ To restart LAP6 and erase all text, press <kbd>F2</kbd> which is a shortcut for 
 
 ## The Soroban keyboard
 
+<kbd>Enter</kbd> is called <kbd>EOL</kbd>, and is used to end lines and terminate command.
 To type any "upper case" character, first type <kbd>CASE</kbd> which is mapped to <kbd>Shift</kbd>.
 
 This is the original LINC keyboard.  
@@ -38,10 +39,10 @@ This is the original LINC keyboard.
 The emulators maps the LINC keys onto corresponding keys on a standard PC keyboard like this.  Note that symbols that are unshifted on a PC keyboard may need <kbd>CASE</kbd> to type on the emulator.  
 <img width="1003" height="367" alt="image" src="https://github.com/user-attachments/assets/c041b1a0-614a-4261-95ab-8455f73509d7" />
 
+## Tapes and files
+
 LAP6 can store documents on a tape, called _a file_.  Documents in the _file_ are called _entries_.  An entry can have a name up to eight characters.  An entry can have both a _manuscript_ (text) and a _binary_ (program code).  Two fixed blocks 426-427 on the tape holds the directory of all entries, called the _file index_.  This is the file index on a tape with the LAP6 manuscripts.  There are only M type entries, because there are no binaries on this tape.  
 <img width="413" height="347" alt="image" src="https://github.com/user-attachments/assets/5dd37086-6981-4430-8dd9-2cc7fe0d8019" />
-
-<kbd>Enter</kbd> is called <kbd>EOL</kbd>, and is used to end lines and terminate command.
 
 ## Meta commands
 
