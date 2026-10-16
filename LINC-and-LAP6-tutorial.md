@@ -125,9 +125,18 @@ Where *"n"* means a four-bit small immediate number, *"α"* is a four-bit addres
 | ROL i n | Rotate accumulator left *n* bits; if *i* include link.     |
 | ROR i n | Rotate accumulator right left *n* bits; if *i* include link.<br>Bits shifted out are also shifted into Z. |
 | SCR i n | Arithmetic right shift left *n* bits; if *i* rotate into link.<br>Bits shifted out are also shifted into Z. |
+| OPR i n | Perform digital I/O against port *n*.                      |
+| KBD i   | Read keyboard key code into accumulator.                   |
 | ADD x   | Add location *x* to accumulator.                           |
 | STC x   | Store accumulator in location *x*, then clear accumulator. |
 | JMP x   | Jump to location *x*.                                      |
 | SET i α | |
-| DIS i α | |
+| SAM i α | Sample A/D port *α*.                                       |
+| DIS i α | Display a point at coordinates specified by *α* and the accumulator.<br>If *i*, increment α. |
 | XSK i α | |
+
+Skip instructions.
+
+Tape instructions.
+
+Indexing instructions.
