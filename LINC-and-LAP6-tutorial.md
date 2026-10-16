@@ -95,3 +95,39 @@ R holds the current state of six digital relay outputs.  One of the relays can b
 There are three banks of switches: 12 left switches, 12 right switches, and 6 sense switches.  The left and right switches can be read into A.  The sense switches can be used in skip instructions.
 
 Some instructions have a four-bit field which can be used to address the first sixteen locations in memory for various purposes.  The P register is only 10 bits wide, so only the low 1K can be used for code.  The address space is divided into eight quarters; for tape data transfers, a quarter is specified as the target or source.
+
+Instruction formats are:
+<table>
+  <tr>
+    <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td>
+    <td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
+  </tr>
+  <tr><td colspan="12">opcode</td></tr>
+  <tr><td colspan="7">opcode</td><td>i</td><td colspan="4">n</td></tr>
+  <tr><td colspan="7">opcode</td><td>i</td><td colspan="4">α</td></tr>
+  <tr><td colspan="7">opcode</td><td>i</td><td colspan="4">β</td></tr>
+  <tr><td colspan="6">opcode</td><td>u</td><td>i</td><td>u</td><td colspan="3">opcode</td></tr>
+  <tr><td colspan="2">opcode</td><td colspan="10">x</td></tr>
+<table>
+
+Where *"n"* means a four-bit small immediate number, *"α"* is a four-bit address into the low locations at 0-17, *"β"* is a four-bit address except 0 is treated specially, and *"x"* is a 10-bit address.
+
+| Instruction | Description                                            |
+| ------- | ---------------------------------------------------------- |
+| HLT     | Halt the computer and chime a gong.                        |
+| CLR     | Clear accumulator, link, and Z.                            |
+| ATR     | Copy accumulator to R.                                     |
+| RTA     | Copy R to accumulator.                                     |
+| NOP     | No operation.                                              |
+| COM     | Complement accumulator.                                    |
+| LSW     | Copy left switches to accumulator.                         |
+| RSW     | Copy right switches to accumulator.                        |
+| ROL i n | Rotate accumulator left *n* bits; if *i* include link.     |
+| ROR i n | Rotate accumulator right left *n* bits; if *i* include link.<br>Bits shifted out are also shifted into Z. |
+| SCR i n | Arithmetic right shift left *n* bits; if *i* rotate into link.<br>Bits shifted out are also shifted into Z. |
+| ADD x   | Add location *x* to accumulator.                           |
+| STC x   | Store accumulator in location *x*, then clear accumulator. |
+| JMP x   | Jump to location *x*.                                      |
+| SET i α | |
+| DIS i α | |
+| XSK i α | |
