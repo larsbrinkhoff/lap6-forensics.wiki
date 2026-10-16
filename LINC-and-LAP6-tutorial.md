@@ -138,7 +138,18 @@ Where *"n"* means a four-bit small immediate number, *"i"* is a flag that is use
 
 In the three shift instructions ROL, ROR, and SRC, i means to include the link.  In OPR, KBD, and SAM, i means to wait until the operation is done; without i, proceed immediately to next instruction.  In SET, i means to treat the next location as the immediate value; without i next location holds the address of the value.  In DIS and XSK, i means to increment location α.
 
-Skip instructions.
+| Instruction | Description                                            |
+| ------- | ---------------------------------------------------------- |
+| SXL i n | Skip if external input level is -3V.                       |
+| KST i   | Skip if keyboard key has been struck.                      |
+| SNS i n | Skip if sense switch n is up.                              |
+| LZE i   | Skip if link is zero.                                      |
+| IBZ i   | Skip if the tape head is in an interblock zone.            |
+| OVF i   | Skip if the overflow flag is zet.                          |
+| ZZZ i   | Skip Z bit 0 is zero.                                      |
+| LZE i   | Skip if link is zero.                                      |
+
+In all skip instructions, i means to invert the skip condition.
 
 | Instruction | Description                                            |
 | ------- | ---------------------------------------------------------- |
