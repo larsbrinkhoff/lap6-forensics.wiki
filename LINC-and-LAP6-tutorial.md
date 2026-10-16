@@ -136,7 +136,7 @@ Where *"n"* means a four-bit small immediate number, *"i"* is a flag that is use
 | DIS i α | Display a point at coordinates specified by location *α* and the accumulator. |
 | XSK i α | Skip next instruction if location α is 1777.               |
 
-In the three shift instructions ROL, ROR, and SRC, i means to include the link.  In OPR, KBD, and SAM, i means to wait until the operation is done; without i, proceed immediately to next instruction.  In SET, i means to treat the next location as the immediate value; without i next location holds the address of the value.  In DIS and XSK, i means to increment location α.
+In the three shift instructions ROL, ROR, and SRC, i means to include the link.  In OPR and KBD, i means to wait until the operation is done; without i, proceed immediately to next instruction.  In SAM, i means to proceed immediately to next instruction; without i, wait until the operation is done.  In SET, i means to treat the next location as the immediate value; without i next location holds the address of the value.  In DIS and XSK, i means to increment location α.
 
 | Instruction | Description                                            |
 | ------- | ---------------------------------------------------------- |
