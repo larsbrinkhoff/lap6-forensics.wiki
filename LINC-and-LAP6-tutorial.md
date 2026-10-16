@@ -212,7 +212,7 @@ The MUL instruction uses address bit 11 to select between multiplying as integer
 | LDA i β | Load accumulator from memory.                               |
 | STA i β | Store accumulator in memory.                                |
 | ADA i β | Add memory to accumulator.                                  |
-| ADM i β | Add accumulator to memory.                                  |
+| ADM i β | Add memory to accumulator and store back in both.           |
 | LAM i β | Link add to memory.                                         |
 | MUL i β | Multiply giving a 22-bit result in A and Z.                 |
 | LDH i β | Load half word from memory.                                 |
