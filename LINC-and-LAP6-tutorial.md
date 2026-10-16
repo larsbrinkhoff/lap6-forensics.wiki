@@ -191,9 +191,9 @@ The tape unit is selected with u, which can be 0, 1, 4, or 5.  The i bit means t
 | WRI i u | Write tape block.                                          |
 | CHK i u | Check tape block.                                          |
 
-### Indexing instructions.
+### Indexing instructions
 
-The indexing group of instruction all locate the operand in the same way.  Three addressing mode uses indirect addressing.  One mode can pre-increment the address.
+The indexing group of instruction all locate the operand in the same way.  Three addressing mode use indirect addressing.  One mode can pre-increment the address.
 
 | i   | β   | Effect                                                                 |
 | --- | --- | ---------------------------------------------------------------------- |
