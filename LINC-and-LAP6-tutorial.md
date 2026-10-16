@@ -163,3 +163,20 @@ In all skip instructions, i means to invert the skip condition.
 | CHK i u | Check tape block.                                          |
 
 Indexing instructions.
+| Instruction | Description                                            |
+| ------- | ---------------------------------------------------------- |
+| LDA i β |                                                            |
+| STA i β |                                                            |
+| ADA i β |                                                            |
+| ADM i β |                                                            |
+| LAM i β |                                                            |
+| MUL i β |                                                            |
+| LDH i β |                                                            |
+| STH i β |                                                            |
+| SHD i β |                                                            |
+| SAE i β |                                                            |
+| SRO i β |                                                            |
+| BCL i β |                                                            |
+| BSE i β |                                                            |
+| BCO i β |                                                            |
+| DSC i β |                                                            |
