@@ -165,21 +165,21 @@ In all skip instructions, i means to invert the skip condition.
 Indexing instructions.
 | Instruction | Description                                            |
 | ------- | ---------------------------------------------------------- |
-| LDA i β |                                                            |
-| STA i β |                                                            |
-| ADA i β |                                                            |
-| ADM i β |                                                            |
-| LAM i β |                                                            |
-| MUL i β |                                                            |
-| LDH i β |                                                            |
-| STH i β |                                                            |
-| SHD i β |                                                            |
-| SAE i β |                                                            |
-| SRO i β |                                                            |
-| BCL i β |                                                            |
-| BSE i β |                                                            |
-| BCO i β |                                                            |
-| DSC i β |                                                            |
+| LDA i β | Load accumulator.                                          |
+| STA i β | Store accumulator.                                         |
+| ADA i β | Add to accumulator.                                        |
+| ADM i β | Add to memory.                                             |
+| LAM i β | Link add to memory.                                        |
+| MUL i β | Multiply.                                                  |
+| LDH i β | Load half word.                                            |
+| STH i β | Store half word.                                           |
+| SHD i β | Skip if half word is different from accumulator.           |
+| SAE i β | Skip if accumulator is equal to memory.                    |
+| SRO i β | Shift memory right; skip if...                             |
+| BCL i β | Bit clear.                                                 |
+| BSE i β | Bit set.                                                   |
+| BCO i β | Bit complement.                                            |
+| DSC i β | Display character.                                         |
 
 | i   | β   | Effect                                                                 |
 | --- | --- | ---------------------------------------------------------------------- |
