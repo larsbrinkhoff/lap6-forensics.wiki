@@ -175,7 +175,7 @@ Indexing instructions.
 | STH i β | Store half word.                                           |
 | SHD i β | Skip if half word is different from accumulator.           |
 | SAE i β | Skip if accumulator is equal to memory.                    |
-| SRO i β | Shift memory right; skip if...                             |
+| SRO i β | Skip if bit 0 is 0, then rotate.                           |
 | BCL i β | Bit clear.                                                 |
 | BSE i β | Bit set.                                                   |
 | BCO i β | Bit complement.                                            |
