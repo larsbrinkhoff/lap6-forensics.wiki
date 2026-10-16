@@ -95,7 +95,7 @@ You may want to save your masterpiece with `META SM HELLO,0`.  To assemble this,
 
 It's easy to make a tiny mistake, leaving you with a blank screen and no indication what's going on.  The front panel lights would have been good to have in this situation.  Fortunately there is an equivalent in the SIMH command line.  You can type <kbd>Control</kbd>+<kbd>E</kbd> (the standard SIMH break key) to stop the simulation and examine the machine state.  Type `EXAMINE P` to check whether P is pointing to a reasonable instruction address.  Type `EXAMINE -M 0-25` to see if the instructions there match what you typed.
 
-## Machine organization and programming model
+## Programming model
 
 The LINC programming model looks something like this.
 <img width="1000" height="600" alt="bild" src="https://github.com/user-attachments/assets/a07fa1de-4ed7-4338-964b-943666f0f4e8" />
@@ -106,7 +106,7 @@ A is the accumulator through which all arithmetic and logic operations are done.
 
 P is also called the Instruction Location (IL) and is the code address currently executing.  C is the control register which holds the current instruction.
 
-S is the memory address register, and B is the memory buffer.  Any time the computer is accessing memory, the address and data go through these two registers.  S is 12 bits wide, but only 11 are used for addressing.  The most significant bit is used in half word instructions to select which half to use.
+S is the memory address register, and B is the memory buffer.  Any time the computer is accessing memory, the address and data go through these two registers.  S is 12 bits wide, but only 11 are used for addressing.
 
 R holds the current state of six digital relay outputs.  One of the relays can be attached to a Teletype and used for printing.
 
@@ -116,11 +116,14 @@ Some instructions have a four-bit field which can be used to address the first s
 
 ## Instruction set
 
-Arithmetic are done in one's complement, and bits are numbered from left to right.  Instruction formats are:
+Arithmetic is done in one's complement.
+
+Instruction formats are:
+
 <table>
   <tr>
-    <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td>
-    <td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
+    <td>11</td><td>10</td><td>9</td><td>8</td><td>7</td><td>6</td>
+    <td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td>
   </tr>
   <tr><td colspan="12">opcode</td></tr>
   <tr><td colspan="7">opcode</td><td>i</td><td colspan="4">n</td></tr>
@@ -195,7 +198,7 @@ The tape unit is selected with u, which can be 0, 1, 4, or 5.  The i bit means t
 
 The indexing group of instruction all locate the operand in the same way.  The address can access the full 11-bit range of the 2K memory.  Three addressing mode use indirect addressing.  One mode can pre-increment the address.
 
-The half word instructions use bit 0 to select the upper or lower half of a word.  The display character instruction uses bit 0 to select the display channel.
+The MUL instruction uses address bit 11 to select between multiplying as integers or as fractions.  The half word instructions use bit 11 to select the upper or lower half of a word.  The display character instruction uses bit 11 to select the display channel.
 
 | i   | β   | Effect                                                                 |
 | --- | --- | ---------------------------------------------------------------------- |
@@ -204,20 +207,20 @@ The half word instructions use bit 0 to select the upper or lower half of a word
 | 0   | ≠0  | Location β has the address of the operand.                             |
 | 1   | ≠0  | First increment location β, then use it as the address of the operand. |
 
-| Instruction | Description                                            |
-| ------- | ---------------------------------------------------------- |
-| LDA i β | Load accumulator.                                          |
-| STA i β | Store accumulator.                                         |
-| ADA i β | Add to accumulator.                                        |
-| ADM i β | Add to memory.                                             |
-| LAM i β | Link add to memory.                                        |
-| MUL i β | Multiply.                                                  |
-| LDH i β | Load half word.                                            |
-| STH i β | Store half word.                                           |
-| SHD i β | Skip if half word is different from accumulator.           |
-| SAE i β | Skip if accumulator is equal to memory.                    |
-| SRO i β | Skip if bit 0 is 0, then rotate.                           |
-| BCL i β | Bit clear.                                                 |
-| BSE i β | Bit set.                                                   |
-| BCO i β | Bit complement.                                            |
-| DSC i β | Display character.                                         |
+| Instruction | Description                                             |
+| ------- | ----------------------------------------------------------- |
+| LDA i β | Load accumulator from memory.                               |
+| STA i β | Store accumulator in memory.                                |
+| ADA i β | Add memory to accumulator.                                  |
+| ADM i β | Add accumulator to memory.                                  |
+| LAM i β | Link add to memory.                                         |
+| MUL i β | Multiply giving a 22-bit result in A and Z.                 |
+| LDH i β | Load half word from memory.                                 |
+| STH i β | Store half word in memory.                                  |
+| SHD i β | Skip if half word is different from accumulator.            |
+| SAE i β | Skip if accumulator is equal to memory.                     |
+| SRO i β | Skip if memory bit 0 is 0, then rotate.                     |
+| BCL i β | Bit clear, *and* accumulator with the complement of memory. |
+| BSE i β | Bit set, *or* accumulator with memory.                      |
+| BCO i β | Bit complement, *xor* accumulator with memory.              |
+| DSC i β | Display character.                                          |
