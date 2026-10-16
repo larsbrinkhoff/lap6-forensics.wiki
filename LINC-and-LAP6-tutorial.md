@@ -193,7 +193,9 @@ The tape unit is selected with u, which can be 0, 1, 4, or 5.  The i bit means t
 
 ### Indexing instructions
 
-The indexing group of instruction all locate the operand in the same way.  Three addressing mode use indirect addressing.  One mode can pre-increment the address.
+The indexing group of instruction all locate the operand in the same way.  The address can access the full 11-bit range of the 2K memory.  Three addressing mode use indirect addressing.  One mode can pre-increment the address.
+
+The half word instructions use bit 0 to select the upper or lower half of a word.  The display character instruction uses bit 0 to select the display channel.
 
 | i   | β   | Effect                                                                 |
 | --- | --- | ---------------------------------------------------------------------- |
