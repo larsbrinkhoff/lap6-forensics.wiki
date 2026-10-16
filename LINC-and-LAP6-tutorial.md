@@ -110,7 +110,7 @@ Arithmetic are done in one's complement, and bits are numbered from left to righ
   <tr><td colspan="2">opcode</td><td colspan="10">x</td></tr>
 <table>
 
-Where *"n"* means a four-bit small immediate number, *"α"* is a four-bit address into the low locations at 0-17, *"β"* is a four-bit address except 0 is treated specially, *"u"* is a tape drive unit, and *"x"* is a 10-bit address.
+Where *"n"* means a four-bit small immediate number, *"i"* is a flag that is used in various different ways, *"α"* is a four-bit address into the low locations at 0-17, *"β"* is a four-bit address except 0 is treated specially, *"u"* is a tape drive unit, and *"x"* is a 10-bit address.
 
 | Instruction | Description                                            |
 | ------- | ---------------------------------------------------------- |
@@ -122,21 +122,33 @@ Where *"n"* means a four-bit small immediate number, *"α"* is a four-bit addres
 | COM     | Complement accumulator.                                    |
 | LSW     | Copy left switches to accumulator.                         |
 | RSW     | Copy right switches to accumulator.                        |
-| ROL i n | Rotate accumulator left *n* bits; if *i* include link.     |
-| ROR i n | Rotate accumulator right left *n* bits; if *i* include link.<br>Bits shifted out are also shifted into Z. |
-| SCR i n | Arithmetic right shift left *n* bits; if *i* rotate into link.<br>Bits shifted out are also shifted into Z. |
+| ROL i n | Rotate accumulator left *n* bits.                          |
+| ROR i n | Rotate accumulator right left *n* bits.<br>Bits shifted out are also shifted into Z. |
+| SCR i n | Arithmetic right shift left *n* bits.<br>Bits shifted out are also shifted into Z. |
 | OPR i n | Perform digital I/O against port *n*.                      |
 | KBD i   | Read keyboard key code into accumulator.                   |
 | ADD x   | Add location *x* to accumulator.                           |
 | STC x   | Store accumulator in location *x*, then clear accumulator. |
 | JMP x   | Jump to location *x*.                                      |
-| SET i α | |
-| SAM i α | Sample A/D port *α*.                                       |
-| DIS i α | Display a point at coordinates specified by *α* and the accumulator.<br>If *i*, increment α. |
-| XSK i α | |
+| SET α   | Copy word addressed by next location to location *α*.      |
+| SET i α | Copy next location to location *α*.                        |
+| SAM i n | Sample A/D port *n*.                                       |
+| DIS i α | Display a point at coordinates specified by location *α* and the accumulator. |
+| XSK i α | Skip next instruction if location α is 1777.               |
+
+In the three shift instructions ROL, ROR, and SRC, i means to include the link.  In OPR, KBD, and SAM, i means to wait until the operation is done; without i, proceed immediately to next instruction.  In SET, i means to treat the next location as the immediate value; without i next location holds the address of the value.  In DIS and XSK, i means to increment location α.
 
 Skip instructions.
 
-Tape instructions.
+| Instruction | Description                                            |
+| ------- | ---------------------------------------------------------- |
+| RDC i u | Read tape block and check.                                 |
+| RCG i u | Read tape group and check.                                 |
+| RDE i u | Read tape block.                                           |
+| MTB i u | Move towards tape block.                                   |
+| WRC i u | Write tape block and check.                                |
+| WCG i u | Write tape group and check.                                |
+| WRI i u | Write tape block.                                          |
+| CHK i u | Check tape block.                                          |
 
 Indexing instructions.
