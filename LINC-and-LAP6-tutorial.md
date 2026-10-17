@@ -133,7 +133,7 @@ Instruction formats are:
   <tr><td colspan="2">opcode</td><td colspan="10">x</td></tr>
 <table>
 
-Where *"n"* means a four-bit small immediate number, *"i"* is a flag that is used in various different ways, *"α"* is a four-bit address into the low locations at 0-17, *"β"* is a four-bit address except 0 is treated specially, *"u"* is a tape drive unit, and *"x"* is a 10-bit address.
+Where *"i"* is a flag bit that is used in various different ways, *"n"* means a four-bit small immediate number, *"α"* is a four-bit address into the low locations at 0-17, *"β"* is a four-bit address except 0 is treated specially, *"u"* is a tape drive unit, and *"x"* is a 10-bit address.
 
 ### Miscellaneous, rotate, shift, ...
 
