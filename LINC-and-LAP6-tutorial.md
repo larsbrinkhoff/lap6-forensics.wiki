@@ -73,7 +73,7 @@ To play music, type to SIMH `SET MUS ENABLED Z0` to have the emulator play sound
 
 ## A simple program example
 
-Here is a simple "hello line" program.  Make sure to make the "i" in there lower case, not upper case!  See the emulator keyboard above to find the lower case i.
+Here is a simple "hello line" program.  Make sure to make the "i" in there is lower case, not upper case!  See the emulator keyboard above to find odd symbols like ⊟ or the lower case i.
 
 ```
     ⊟1
