@@ -199,7 +199,7 @@ The tape unit is selected with u, which can be 0, 1, 4, or 5.  The i bit means t
 
 The indexing group of instructions all locate the operand in the same way.  The address can access the full 11-bit range of the 2K memory.  Three addressing modes use indirect addressing.  One mode can pre-increment the address.
 
-The MUL instruction uses h to select between multiplying as integers or as fractions.  The half word instructions use h to select the upper or lower half of a word.  The display character instruction uses h to select the display channel.
+The MUL instruction uses h to select between multiplying as integers or as fractions.  The half word instructions use h to select the upper or lower half of a word.  The DSC instruction uses h to select the display channel.
 
 | i   | β   | Effect                                                                 |
 | --- | --- | ---------------------------------------------------------------------- |
