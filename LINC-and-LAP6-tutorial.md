@@ -106,7 +106,7 @@ A is the accumulator through which all arithmetic and logic operations are done.
 
 P is also called the Instruction Location (IL) and is the code address currently executing.  C is the control register which holds the current instruction.
 
-S is the memory address register, and B is the memory buffer.  Any time the computer is accessing memory, the address and data go through these two registers.  S is 12 bits wide, but only 11 are used for addressing.
+S is the memory address register, and B is the memory buffer.  Any time the computer is accessing memory, the address and data go through these two registers.  S is 12 bits wide, but only 11 are used for addressing.  Bit 11 is called the *h* bit, and is used by various instructions to select an operation.
 
 R holds the current state of six digital relay outputs.  One of the relays can be attached to a Teletype and used for printing.
 
@@ -154,18 +154,19 @@ In the three shift instructions ROL, ROR, and SRC, i means to include the link. 
 | SCR i n | Arithmetic right shift left *n* bits.<br>Bits shifted out are also shifted into Z. |
 | OPR i n | Perform digital I/O against port *n*.                      |
 | KBD i   | Read keyboard key code into accumulator.                   |
-| ADD x   | Add location *x* to accumulator.                           |
-| STC x   | Store accumulator in location *x*, then clear accumulator. |
-| JMP x   | Jump to location *x*.                                      |
 | SET α   | Copy word addressed by next location to location *α*.      |
 | SET i α | Copy next location to location *α*.                        |
 | SAM i n | Sample A/D port *n*.                                       |
-| DIS i α | Display a point at coordinates specified by location *α* and the accumulator. |
+| DIS i α | Display a point at coordinates specified by location *α* and the accumulator.<br>*h* in location *α* selects the display channel. |
 | XSK i α | Skip next instruction if location α is 1777.               |
+| ADD x   | Add location *x* to accumulator.                           |
+| STC x   | Store accumulator in location *x*, then clear accumulator. |
+| JMP x   | Jump to location *x*.                                      |
 
 ### Skip instructions
 
-Skipping means to skip the next instruction if some condition is met.
+Skipping means to skip the next instruction if some conditions are met.
+Skip instructions can be combined to form the logical disjunction of the coditions.
 In all skip instructions, i means to invert the skip condition.
 
 | Instruction | Description                                            |
@@ -196,9 +197,9 @@ The tape unit is selected with u, which can be 0, 1, 4, or 5.  The i bit means t
 
 ### Indexing instructions
 
-The indexing group of instruction all locate the operand in the same way.  The address can access the full 11-bit range of the 2K memory.  Three addressing mode use indirect addressing.  One mode can pre-increment the address.
+The indexing group of instructions all locate the operand in the same way.  The address can access the full 11-bit range of the 2K memory.  Three addressing modes use indirect addressing.  One mode can pre-increment the address.
 
-The MUL instruction uses address bit 11 to select between multiplying as integers or as fractions.  The half word instructions use bit 11 to select the upper or lower half of a word.  The display character instruction uses bit 11 to select the display channel.
+The MUL instruction uses h to select between multiplying as integers or as fractions.  The half word instructions use h to select the upper or lower half of a word.  The display character instruction uses h to select the display channel.
 
 | i   | β   | Effect                                                                 |
 | --- | --- | ---------------------------------------------------------------------- |
