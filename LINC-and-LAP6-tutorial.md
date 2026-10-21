@@ -158,7 +158,7 @@ In the three shift instructions ROL, ROR, and SRC, i means to include the link. 
 | SET i α | Copy next location to location *α*.                        |
 | SAM i n | Sample A/D port *n*.                                       |
 | DIS i α | Display a point at coordinates specified by location *α* and the accumulator.<br>*h* in location *α* selects the display channel. |
-| XSK i α | Skip next instruction if location α is 1777.               |
+| XSK i α | Skip next instruction if location α is 1777, then increment α.|
 | ADD x   | Add location *x* to accumulator.                           |
 | STC x   | Store accumulator in location *x*, then clear accumulator. |
 | JMP x   | Jump to location *x*.                                      |
@@ -166,7 +166,7 @@ In the three shift instructions ROL, ROR, and SRC, i means to include the link. 
 ### Skip instructions
 
 Skipping means to skip the next instruction if some conditions are met.
-Skip instructions can be combined to form the logical disjunction of the coditions.
+Skip instructions can be combined to form the logical disjunction of the conditions.
 In all skip instructions, i means to invert the skip condition.
 
 | Instruction | Description                                            |
@@ -182,7 +182,7 @@ In all skip instructions, i means to invert the skip condition.
 
 ### Tape instructions
 
-The tape unit is selected with u, which can be 0, 1, 4, or 5.  The i bit means to keep the tape spinning when the instruction is done.
+Tape instructions transfer one or more blocks of 256 words in one go between a tape unit and a memory quarter.  The block number, number of blocks, and quarter is described by the word after the instruction.  The tape unit can be 0, 1, 4, or 5.  The standard tape instructions below use *u* to select between unit 0 or 1.  The MTT instruction is used for units 4 and 5.  The i bit means to keep the tape spinning when the instruction is done.
 
 | Instruction | Description                                            |
 | ------- | ---------------------------------------------------------- |
@@ -225,3 +225,22 @@ The MUL instruction uses h to select between multiplying as integers or as fract
 | BSE i β | Bit set, *or* accumulator with memory.                      |
 | BCO i β | Bit complement, *xor* accumulator with memory.              |
 | DSC i β | Display character.                                          |
+
+### Glossary
+
+*α* - an address between 0 and 17.  
+*β* - an address between 1 and 17.  
+*Block* - 256 words on tape.  
+*CASE* - a shift key used to access the upper case of a key.  
+*Entry* - a named entity on a tape.  
+*File* - a tape with an *index*.  
+*Index* - a tape directory of *entries*.  
+*Indexing* - incrementing the x part of a word.  
+*h* - bit 11 of an address.  
+*Order* - instruction.  
+*Manuscript* - text file, source code.  
+*Quarter* - 256 words of memory.  
+*Register* - memory location.  
+*Scope* - display.  
+*Tape* - a LINCtape with 512 blocks of 256 words each.  
+*x* - bits 0-9 of a word.  
