@@ -216,8 +216,8 @@ The MUL instruction uses h to select between multiplying as integers or as fract
 | ADM i β | Add memory to accumulator and store back in both.           |
 | LAM i β | Link add to memory.                                         |
 | MUL i β | Multiply giving a 22-bit result in A and Z.                 |
-| LDH i β | Load half word from memory.                                 |
-| STH i β | Store half word in memory.                                  |
+| LDH i β | Load accumulator from half word in memory.                  |
+| STH i β | Store accumulator in half word in memory.                   |
 | SHD i β | Skip if half word is different from accumulator.            |
 | SAE i β | Skip if accumulator is equal to memory.                     |
 | SRO i β | Skip if memory bit 0 is 0, then rotate.                     |
