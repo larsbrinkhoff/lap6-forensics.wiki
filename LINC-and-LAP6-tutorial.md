@@ -130,10 +130,10 @@ Instruction formats are:
   <tr><td colspan="7">opcode</td><td>i</td><td colspan="4">α</td></tr>
   <tr><td colspan="7">opcode</td><td>i</td><td colspan="4">β</td></tr>
   <tr><td colspan="6">opcode</td><td>u</td><td>i</td><td>u</td><td colspan="3">opcode</td></tr>
-  <tr><td colspan="2">opcode</td><td colspan="10">x</td></tr>
+  <tr><td colspan="2">opcode</td><td colspan="10">X</td></tr>
 <table>
 
-Where *"i"* is a flag bit that is used in various different ways, *"n"* means a four-bit small immediate number, *"α"* is a four-bit address into the low locations at 0-17, *"β"* is a four-bit address except 0 is treated specially, *"u"* is a tape drive unit, and *"x"* is a 10-bit address.
+Where *"i"* is a flag bit that is used in various different ways, *"n"* means a four-bit small immediate number, *"α"* is a four-bit address into the low locations at 0-17, *"β"* is a four-bit address except 0 is treated specially, *"u"* is a tape drive unit, and *"X"* is a 10-bit address.
 
 ### Miscellaneous, rotate, shift, ...
 
@@ -159,9 +159,9 @@ In the three shift instructions ROL, ROR, and SRC, i means to include the link. 
 | SAM i n | Sample A/D port *n*.                                       |
 | DIS i α | Display a point at coordinates specified by location *α* and the accumulator.<br>*h* in location *α* selects the display channel. |
 | XSK i α | Skip next instruction if location α is 1777, then increment α.|
-| ADD x   | Add location *x* to accumulator.                           |
-| STC x   | Store accumulator in location *x*, then clear accumulator. |
-| JMP x   | Jump to location *x*.                                      |
+| ADD X   | Add location *X* to accumulator.                           |
+| STC X   | Store accumulator in location *X*, then clear accumulator. |
+| JMP X   | Jump to location *X*.                                      |
 
 ### Skip instructions
 
@@ -230,17 +230,43 @@ The MUL instruction uses h to select between multiplying as integers or as fract
 
 *α* - an address between 0 and 17.  
 *β* - an address between 1 and 17.  
-*Block* - 256 words on tape.  
+*Binary* - *order* code stored on tape.  
+*Block* - 256 *words* on tape.  
 *CASE* - a shift key used to access the upper case of a key.  
-*Entry* - a named entity on a tape.  
+*Chime* - the sound the *gong* makes.  
+*Convert* - assembling the *current manuscript* into a *binary* stored in tape *blocks* 340-347.  
+*Current line* - the line being edited in the *current manuscript*; marked with an underscore at the right margin.  
+*Current manuscript* - the *manuscript* currently being edited.  
+*Entry* - a named entity on a tape; may have a *manuscript* and a *binary*.  
+*EOL* - end of line.  
+*Equality* - a *number letter combination* naming a numeric quantity in the program; assigned with =.  
 *File* - a tape with an *index*.  
-*Index* - a tape directory of *entries*.  
-*Indexing* - incrementing the x part of a word.  
+*Gong* - sound device activated when the program halts.  
+*Grid* - bitmap for a character displayed on the *scope*.  
 *h* - bit 11 of an address.  
+*Half word* - six bits inside a word; either bits 0-5 or 6-11.  
+*Index* - a tape directory of *entries*; normally two *blocks* 426-427.  
+*Indexing* - incrementing the *x* part of a *word*.  
+*Jasper* - the name of a cat used in the first LINC medical experiment.  
+*Keyboard code* - a six-bit number representing keys typed as well as characters in a text.  
+*LAP* - *LINC* assembly program; normally stored in *blocks* 300-347.  
+*LINC* - laboratory instrument computer.  
+*Locate* - to make another *manuscript* line the *current line*.  
+*Location symbol* - ⊟.  
+*Octal* - the prevalent number base on the LINC.  
 *Order* - instruction.  
+*Origin character* - ⊟.  
 *Manuscript* - text file, source code.  
-*Quarter* - 256 words of memory.  
-*Register* - memory location.  
+*Manuscript display* - a window into the *current manuscript* visible on the *scope*.  
+*Meta* - a *LAP* command entered at the bottom of the *scope*.  
+*Number Letter Combination* - a symbolic name in a program; may be a *tag* or an *equality*.  
+*Quarter* - 256 *words* of memory.  
+*Register* - memory location; a *word*.  
 *Scope* - display.  
-*Tape* - a LINCtape with 512 blocks of 256 words each.  
-*x* - bits 0-9 of a word.  
+*Speaker* - sound device receiving a signal from either Z bit 11 or S bit 1.  
+*Tag* - a *number letter combination* naming a location in the program; marked with \#.  
+*Tape* - a LINCtape with 512 *blocks* of 256 words each.  
+*Word* - 12 consecutive bits of memory; the smallest addressable memory unit.  
+*Working area* - tape region holding the entire *current manuscript*; normally *blocks* 350-425.  
+*X* - bits 0-9 of a *word*; may hold an address into the first 1K of memory.  
+*Y* - bits 0-10 of a *word*; may hold an address into the full 2K of memory.  
