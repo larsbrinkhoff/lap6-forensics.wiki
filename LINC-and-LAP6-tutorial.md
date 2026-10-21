@@ -206,7 +206,7 @@ The MUL instruction uses h to select between multiplying as integers or as fract
 | 0   |  0  | C(p+1) | The next location has the address of the operand.                      |
 | 1   |  0  | p+1    | The next location is the operand.                                      |
 | 0   | ≠0  | C(β)   | Location β has the address of the operand.                             |
-| 1   | ≠0  | C(β+1) | First increment location β, then use it as the address of the operand. |
+| 1   | ≠0  | C(β)+1 | First increment location β, then use it as the address of the operand. |
 
 | Instruction | Description                                             |
 | ------- | ----------------------------------------------------------- |
