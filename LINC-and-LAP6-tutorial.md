@@ -251,6 +251,7 @@ The MUL instruction uses h to select between multiplying as integers or as fract
 *Keyboard code* - a six-bit number representing keys typed as well as characters in a text.  
 *LAP* - *LINC* assembly program; normally stored in *blocks* 300-347.  
 *LINC* - laboratory instrument computer.  
+*Link* - a one bit register holding the carry out of the accumulator.  
 *Locate* - to make another *manuscript* line the *current line*.  
 *Location symbol* - ⊟.  
 *Octal* - the prevalent number base on the LINC.  
