@@ -201,12 +201,12 @@ The indexing group of instructions all locate the operand in the same way.  The 
 
 The MUL instruction uses h to select between multiplying as integers or as fractions.  The half word instructions use h to select the upper or lower half of a word.  The DSC instruction uses h to select the display channel.
 
-| i   | β   | Effect                                                                 |
-| --- | --- | ---------------------------------------------------------------------- |
-| 0   |  0  | The next location has the address of the operand.                      |
-| 1   |  0  | The next location is the operand.                                      |
-| 0   | ≠0  | Location β has the address of the operand.                             |
-| 1   | ≠0  | First increment location β, then use it as the address of the operand. |
+| i   | β   | Y      | Effect                                                                 |
+| --- | --- | ------ | ---------------------------------------------------------------------- |
+| 0   |  0  | C(p+1) | The next location has the address of the operand.                      |
+| 1   |  0  | p+1    | The next location is the operand.                                      |
+| 0   | ≠0  | C(β)   | Location β has the address of the operand.                             |
+| 1   | ≠0  | C(β+1) | First increment location β, then use it as the address of the operand. |
 
 | Instruction | Description                                             |
 | ------- | ----------------------------------------------------------- |
