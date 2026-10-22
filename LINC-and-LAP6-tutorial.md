@@ -240,13 +240,13 @@ The MUL instruction uses h to select between multiplying as integers or as fract
 *Current line* - the line being edited in the *current manuscript*; marked with an underscore at the right margin.  
 *Current manuscript* - the *manuscript* currently being edited.  
 *Entry* - a named entity on a tape; may have a *manuscript* and a *binary*.  
-*EOL* - end of line.  
+*EOL* - end of line; a key used to enter text and commands, and a *keyboard code* use to break lines in text.  
 *Equality* - a *number letter combination* naming a numeric quantity in the program; assigned with =.  
 *File* - a tape with an *index*.  
 *Gong* - sound device activated when the program halts.  
 *Grid* - bitmap for a character displayed on the *scope*.  
 *h* - bit 11 of an address.  
-*Half word* - six bits inside a word; either bits 0-5 or 6-11.  
+*Half word* - six bits inside a word; either bits 0-5 or 6-11; typically used to store *keyboard codes*.  
 *i* - assembler syntax for *indexing* and other things.  
 *Index* - a tape directory of *entries*; normally two *blocks* 426-427.  
 *Indexing* - incrementing the *x* part of a *word*.  
