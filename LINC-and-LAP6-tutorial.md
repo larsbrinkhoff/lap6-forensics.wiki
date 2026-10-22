@@ -228,6 +228,7 @@ The MUL instruction uses h to select between multiplying as integers or as fract
 
 ### Glossary
 
+*\#* - assembler syntax for defining a *tag*.  
 *α* - an address between 0 and 17.  
 *β* - an address between 1 and 17.  
 *Binary* - *order* code stored on tape.  
@@ -245,6 +246,7 @@ The MUL instruction uses h to select between multiplying as integers or as fract
 *Grid* - bitmap for a character displayed on the *scope*.  
 *h* - bit 11 of an address.  
 *Half word* - six bits inside a word; either bits 0-5 or 6-11.  
+*i* - assembler syntax for *indexing* and other things.  
 *Index* - a tape directory of *entries*; normally two *blocks* 426-427.  
 *Indexing* - incrementing the *x* part of a *word*.  
 *Jasper* - the name of a cat used in the first LINC medical experiment.  
@@ -257,6 +259,7 @@ The MUL instruction uses h to select between multiplying as integers or as fract
 *Octal* - the prevalent number base on the LINC.  
 *Order* - instruction.  
 *Origin character* - ⊟.  
+*p* - assembler syntax for the address of the current instruction.  
 *Manuscript* - text file, source code.  
 *Manuscript display* - a window into the *current manuscript* visible on the *scope*.  
 *Meta* - a *LAP* command entered at the bottom of the *scope*.  
