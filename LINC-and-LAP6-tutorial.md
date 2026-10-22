@@ -21,7 +21,7 @@ The LINC has a CRT display, a keyboard, a speaker, two tape drives, and an opera
 
 ## Glossary
 
-The LINC and LAP6 are surrounded by terminology that is unfamiliar to people today.  You are encouraged to gloss over this glossary now, and refer back to it later.
+The LINC and LAP6 are surrounded by terminology that is unfamiliar to people today.  You are encouraged to gloss over this glossary now, and refer back to it later.  This tutorial will use a mix of these words and corresponding modern terms.
 
 *⊟* - assembler syntax for setting the address of the following instruction.  
 *\#* - assembler syntax for defining a *tag*.  
