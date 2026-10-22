@@ -59,7 +59,7 @@ The LINC and LAP6 are surrounded by terminology that is unfamiliar to people tod
 *Manuscript* - text file, source code.  
 *Manuscript display* - a window into the *current manuscript* visible on the *scope*.  
 *Meta* - a *LAP* command entered at the bottom of the *scope*.  
-*Number Letter Combination* - a symbolic name in a program; may be a *tag* or an *equality*.  
+*Number Letter Combination* - a symbolic name in a program, also called symbol; may be a *tag* or an *equality*.  
 *Quarter* - 256 *words* of memory.  
 *Register* - memory location; a *word*.  
 *Scope* - display.  
