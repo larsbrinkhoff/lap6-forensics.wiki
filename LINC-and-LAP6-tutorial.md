@@ -228,6 +228,7 @@ The MUL instruction uses h to select between multiplying as integers or as fract
 
 ### Glossary
 
+*⊟* - assembler syntax for setting the address of the following instruction.  
 *\#* - assembler syntax for defining a *tag*.  
 *α* - an address between 0 and 17.  
 *β* - an address between 1 and 17.  
@@ -255,10 +256,10 @@ The MUL instruction uses h to select between multiplying as integers or as fract
 *LINC* - laboratory instrument computer.  
 *Link* - a one bit register holding the carry out of the accumulator.  
 *Locate* - to make another *manuscript* line the *current line*.  
-*Location symbol* - ⊟.  
+*Location symbol* - *⊟*.  
 *Octal* - the prevalent number base on the LINC.  
 *Order* - instruction.  
-*Origin character* - ⊟.  
+*Origin character* - *⊟*.  
 *p* - assembler syntax for the address of the current instruction.  
 *Manuscript* - text file, source code.  
 *Manuscript display* - a window into the *current manuscript* visible on the *scope*.  
