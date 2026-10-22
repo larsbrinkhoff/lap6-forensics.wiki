@@ -273,4 +273,4 @@ The MUL instruction uses h to select between multiplying as integers or as fract
 *Word* - 12 consecutive bits of memory; the smallest addressable memory unit.  
 *Working area* - tape region holding the entire *current manuscript*; normally *blocks* 350-425.  
 *X* - bits 0-9 of a *word*; may hold an address into the first 1K of memory.  
-*Y* - bits 0-10 of a *word*; may hold an address into the full 2K of memory.  
+*Y* - a full 11-bit address; may be inside S or bits 0-10 of a *word*.  
