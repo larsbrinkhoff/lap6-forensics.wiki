@@ -249,7 +249,7 @@ The MUL instruction uses h to select between multiplying as integers or as fract
 *Half word* - six bits inside a word; either bits 0-5 or 6-11; typically used to store *keyboard codes*.  
 *i* - assembler syntax for *indexing* and other things.  
 *Index* - a tape directory of *entries*; normally two *blocks* 426-427.  
-*Indexing* - incrementing the *x* part of a *word*.  
+*Indexing* - incrementing the *X* part of a *word*.  
 *Jasper* - the name of a cat used in the first LINC medical experiment.  
 *Keyboard code* - a six-bit number representing keys typed as well as characters in a text.  
 *LAP* - *LINC* assembly program; normally stored in *blocks* 300-337.  
@@ -273,5 +273,5 @@ The MUL instruction uses h to select between multiplying as integers or as fract
 *Tape* - a LINCtape with 512 *blocks* of 256 words each.  
 *Word* - 12 consecutive bits of memory; the smallest addressable memory unit.  
 *Working area* - tape region holding the entire *current manuscript*; normally *blocks* 350-425.  
-*X* - bits 0-9 of a *word*; may hold an address into the first 1K of memory.  
+*X* - bits 0-9 of a *word*; may hold an address into the first 1K of memory; may be subject to *indexing*.  
 *Y* - a full 11-bit address; may be inside S or bits 0-10 of a *word*.  
