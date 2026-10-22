@@ -19,6 +19,58 @@ The LINC has a CRT display, a keyboard, a speaker, two tape drives, and an opera
 
 <img width="1164" height="579" alt="image" src="https://github.com/user-attachments/assets/f1eed877-5a42-4248-85dc-fb16f9ab7750" />
 
+## Glossary
+
+The LINC and LAP6 are surrounded by terminology that is unfamiliar to people today.
+
+*⊟* - assembler syntax for setting the address of the following instruction.  
+*\#* - assembler syntax for defining a *tag*.  
+*α* - an address between 0 and 17.  
+*β* - an address between 1 and 17.  
+*Binary* - *order* code stored on tape.  
+*Block* - 256 *words* on tape.  
+*CASE* - a shift key used to access the upper case of a key.  
+*Chime* - the sound the *gong* makes.  
+*Convert* - assembling the *current manuscript* into a *binary* stored in tape *blocks* 340-347.  
+*Current line* - the line being edited in the *current manuscript*; marked with an underscore at the right margin.  
+*Current manuscript* - the *manuscript* currently being edited.  
+*Entry* - a named entity on a tape; may have a *manuscript* and a *binary*.  
+*EOL* - end of line; a key used to enter text and commands, and a *keyboard code* use to break lines in text.  
+*Equality* - a *number letter combination* naming a numeric quantity in the program; assigned with =.  
+*File* - a tape with an *index*.  
+*Gong* - sound device activated when the program halts.  
+*Grid* - bitmap for a character displayed on the *scope*.  
+*h* - bit 11 of an address.  
+*Half word* - six bits inside a word; either bits 0-5 or 6-11; typically used to store *keyboard codes*.  
+*i* - assembler syntax for *indexing* and other things.  
+*Index* - a tape directory of *entries*; normally two *blocks* 426-427.  
+*Indexing* - incrementing the *X* part of a *word*.  
+*Jasper* - the name of a cat used in the first LINC medical experiment.  
+*Keyboard code* - a six-bit number representing keys typed as well as characters in a text.  
+*LAP* - *LINC* assembly program; normally stored in *blocks* 300-337.  
+*LINC* - laboratory instrument computer.  
+*Link* - a one bit register holding the carry out of the accumulator.  
+*Locate* - to make another *manuscript* line the *current line*.  
+*Location symbol* - *⊟*.  
+*Octal* - the prevalent number base on the LINC.  
+*Order* - instruction.  
+*Origin character* - *⊟*.  
+*p* - assembler syntax for the address of the current instruction.  
+*Manuscript* - text file, source code.  
+*Manuscript display* - a window into the *current manuscript* visible on the *scope*.  
+*Meta* - a *LAP* command entered at the bottom of the *scope*.  
+*Number Letter Combination* - a symbolic name in a program; may be a *tag* or an *equality*.  
+*Quarter* - 256 *words* of memory.  
+*Register* - memory location; a *word*.  
+*Scope* - display.  
+*Speaker* - sound device receiving a signal from either Z bit 11 or S bit 1.  
+*Tag* - a *number letter combination* naming a location in the program; marked with \#.  
+*Tape* - a LINCtape with 512 *blocks* of 256 words each.  
+*Word* - 12 consecutive bits of memory; the smallest addressable memory unit.  
+*Working area* - tape region holding the entire *current manuscript*; normally *blocks* 350-425.  
+*X* - bits 0-9 of a *word*; may hold an address into the first 1K of memory; may be subject to *indexing*.  
+*Y* - a full 11-bit address; may be inside S or bits 0-10 of a *word*.  
+
 ## Starting LAP6
 
 To start LAP6, mount a tape on drive 0 with LAP6 conventionally starting from block 300.  You do this by typing to SIMH `ATTACH TAPE0 ...`, and then `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing the button <kbd>DO</kbd>.  On the emulator this can also be done with the commands `SET LSW 0701`, `SET RSW 7300`, and `DO`.
@@ -226,53 +278,3 @@ This table describes the addressing modes.  Y is the address of the operand.  C(
 | BSE i β | Bit set, *or* accumulator with memory.                      |
 | BCO i β | Bit complement, *xor* accumulator with memory.              |
 | DSC i β | Display character.                                          |
-
-### Glossary
-
-*⊟* - assembler syntax for setting the address of the following instruction.  
-*\#* - assembler syntax for defining a *tag*.  
-*α* - an address between 0 and 17.  
-*β* - an address between 1 and 17.  
-*Binary* - *order* code stored on tape.  
-*Block* - 256 *words* on tape.  
-*CASE* - a shift key used to access the upper case of a key.  
-*Chime* - the sound the *gong* makes.  
-*Convert* - assembling the *current manuscript* into a *binary* stored in tape *blocks* 340-347.  
-*Current line* - the line being edited in the *current manuscript*; marked with an underscore at the right margin.  
-*Current manuscript* - the *manuscript* currently being edited.  
-*Entry* - a named entity on a tape; may have a *manuscript* and a *binary*.  
-*EOL* - end of line; a key used to enter text and commands, and a *keyboard code* use to break lines in text.  
-*Equality* - a *number letter combination* naming a numeric quantity in the program; assigned with =.  
-*File* - a tape with an *index*.  
-*Gong* - sound device activated when the program halts.  
-*Grid* - bitmap for a character displayed on the *scope*.  
-*h* - bit 11 of an address.  
-*Half word* - six bits inside a word; either bits 0-5 or 6-11; typically used to store *keyboard codes*.  
-*i* - assembler syntax for *indexing* and other things.  
-*Index* - a tape directory of *entries*; normally two *blocks* 426-427.  
-*Indexing* - incrementing the *X* part of a *word*.  
-*Jasper* - the name of a cat used in the first LINC medical experiment.  
-*Keyboard code* - a six-bit number representing keys typed as well as characters in a text.  
-*LAP* - *LINC* assembly program; normally stored in *blocks* 300-337.  
-*LINC* - laboratory instrument computer.  
-*Link* - a one bit register holding the carry out of the accumulator.  
-*Locate* - to make another *manuscript* line the *current line*.  
-*Location symbol* - *⊟*.  
-*Octal* - the prevalent number base on the LINC.  
-*Order* - instruction.  
-*Origin character* - *⊟*.  
-*p* - assembler syntax for the address of the current instruction.  
-*Manuscript* - text file, source code.  
-*Manuscript display* - a window into the *current manuscript* visible on the *scope*.  
-*Meta* - a *LAP* command entered at the bottom of the *scope*.  
-*Number Letter Combination* - a symbolic name in a program; may be a *tag* or an *equality*.  
-*Quarter* - 256 *words* of memory.  
-*Register* - memory location; a *word*.  
-*Scope* - display.  
-*Speaker* - sound device receiving a signal from either Z bit 11 or S bit 1.  
-*Tag* - a *number letter combination* naming a location in the program; marked with \#.  
-*Tape* - a LINCtape with 512 *blocks* of 256 words each.  
-*Word* - 12 consecutive bits of memory; the smallest addressable memory unit.  
-*Working area* - tape region holding the entire *current manuscript*; normally *blocks* 350-425.  
-*X* - bits 0-9 of a *word*; may hold an address into the first 1K of memory; may be subject to *indexing*.  
-*Y* - a full 11-bit address; may be inside S or bits 0-10 of a *word*.  
