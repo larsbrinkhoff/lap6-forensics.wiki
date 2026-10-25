@@ -278,3 +278,27 @@ This table describes the addressing modes.  Y is the address of the operand.  C(
 | BSE i β | Bit set, *or* accumulator with memory.                      |
 | BCO i β | Bit complement, *xor* accumulator with memory.              |
 | DSC i β | Display character.                                          |
+
+### Summary of load and store instructions
+
+|                  | Load into accumulator  | Load into *α*
+| ---              | ---                    | ---
+| From *X*¹        | ADD *X*²
+| From *Y*³        | LDA<br>*Y*             | SET *α*<br>*Y*
+| From C(*β*)⁴     | LDA *β*
+| From C(*β*+1)⁵   | LDA i *β*
+| From immediate   | LDA<br>immediate       | SET i *α*<br>immediate
+
+|                | Store from accumulator
+| ---            | ---
+| Into *X*¹      | STC *X*
+| Into *Y*³      | STA<br>*Y*
+| Into C(*β*)⁴   | STA *β*
+| Into C(*β*+1)⁵ | STA i *β*
+| Into next word | STA
+
+¹ A 10-bit address.  
+² If the accumulator is +0 or -0 before.  
+³ An 11-bit address.  
+⁴ The location addressed by *β*.  
+⁵ The location addressed by pre-incremented *β*.
