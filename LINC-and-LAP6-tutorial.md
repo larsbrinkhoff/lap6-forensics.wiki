@@ -298,7 +298,7 @@ This table describes the addressing modes.  Y is the address of the operand.  C(
 | Into next word | STA
 
 ¹ A 10-bit address.  
-² If the accumulator is +0 or -0 before.  
+² If the accumulator is ±0 before.  
 ³ An 11-bit address.  
 ⁴ The location addressed by *β*.  
 ⁵ The location addressed by pre-incremented *β*.
