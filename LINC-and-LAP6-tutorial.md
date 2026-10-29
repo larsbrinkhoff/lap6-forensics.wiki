@@ -71,6 +71,12 @@ The LINC and LAP6 are surrounded by terminology that is unfamiliar to people tod
 *X* - bits 0-9 of a *word*; may hold an address into the first 1K of memory; may be subject to *indexing*.  
 *Y* - a full 11-bit address; may be inside S or bits 0-10 of a *word*.  
 
+## Operating the emulator
+
+When you start the emulator you will get the prompt `sim>`.  At this point, you can type SIMH commands to control the computer.  You may want to read the [SIMH Users' Guide](https://tangentsoft.com/pidp8i/uv/doc/simh/main.pdf) to familiar yourself with the operations.  When the emulator is running you will no longer see the prompt, but you can type <kbd>Control</kbd>+<kbd>E</kbd> to stop the computer and get back to the prompt.  Any typing done here uses the normal keyboard layout.
+
+When the emulator starts, it will open a new window for the LINC display.  Typing in this window sends keystrokes from the emulated keyboard, and uses a different layout based on the LINC keyboard.  There are also a few keys for operator controls.  This is documented below.
+
 ## Starting LAP6
 
 To start LAP6, mount a tape on drive 0 with LAP6 conventionally starting from block 300.  You do this by typing to SIMH `ATTACH TAPE0 ...`, and then `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing the button <kbd>DO</kbd>.  On the emulator this can also be done with the commands `SET LSW 0701`, `SET RSW 7300`, and `DO`.
