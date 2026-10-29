@@ -77,9 +77,11 @@ When you start the emulator you will get the prompt `sim>`.  At this point, you 
 
 When the emulator starts, it will open a new window for the LINC display.  Typing in this window sends keystrokes from the emulated keyboard, and uses a different layout based on the LINC keyboard.  There are also a few keys for operator controls.  This is documented below.
 
+There is a third type of input which is not (yet) available on the emulator.  That is pushing buttons and switches on the real control panel of the LINC.  Sometimes in this tutorial these operations are referred to since they are linked to the inner workings of the computer.  If the text says "push <kbd>DO</kbd>" that refers to the panel, and if it says "type `DO`" that refers to the SIMH command.
+
 ## Starting LAP6
 
-To start LAP6, mount a tape on drive 0 with LAP6 conventionally starting from block 300.  You do this by typing to SIMH `ATTACH TAPE0 ...`, and then `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing the button <kbd>DO</kbd>.  On the emulator this can also be done with the commands `SET LSW 0701`, `SET RSW 7300`, and `DO`.
+To start LAP6, mount a tape on drive 0 with LAP6 conventionally starting from block 300.  You do this by typing to SIMH `ATTACH TAPE0 ...`, and then `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing the panel button <kbd>DO</kbd>.  On the emulator this can be done with the SIMH commands `SET LSW 0701`, `SET RSW 7300`, and `DO`.
 
 Once LAP6 has started, a line editor is entered.  Most keys add text to the current line.  <kbd>Del</kbd> (also mapped from <kbd>Backspace</kbd>) deletes the entire line.  The _ underscore cursor indicates the current line.  There are no lines visible under the current line, even though they are there in memory.  You should be able to write something like this.
 <img width="510" height="261" alt="image" src="https://github.com/user-attachments/assets/368bd942-245d-44d6-8b55-ee8745e7e3ae" />
