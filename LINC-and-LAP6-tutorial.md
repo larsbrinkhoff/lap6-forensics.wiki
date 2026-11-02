@@ -295,7 +295,7 @@ This table describes the addressing modes.  Y is the address of the operand.  C(
 | From *Y*³        | LDA<br>*Y*             | SET *α*<br>*Y*
 | From C(*β*)⁴     | LDA *β*
 | From C(*β*+1)⁵   | LDA i *β*
-| From immediate   | LDA<br>immediate       | SET i *α*<br>immediate
+| From immediate   | LDA i<br>immediate       | SET i *α*<br>immediate
 
 |                | Store from accumulator
 | ---            | ---
@@ -303,7 +303,7 @@ This table describes the addressing modes.  Y is the address of the operand.  C(
 | Into *Y*³      | STA<br>*Y*
 | Into C(*β*)⁴   | STA *β*
 | Into C(*β*+1)⁵ | STA i *β*
-| Into next word | STA
+| Into next word | STA i
 
 ¹ A 10-bit address.  
 ² If the accumulator is ±0 before.  
