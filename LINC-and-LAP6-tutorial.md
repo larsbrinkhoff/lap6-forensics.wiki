@@ -77,7 +77,7 @@ When you start the emulator you will get the prompt `sim>`.  At this point, you 
 
 When the emulator starts, it will open a new window for the LINC display.  Typing in this window sends keystrokes from the emulated keyboard, and uses a different layout based on the LINC keyboard.  There are also a few keys for operator controls.  This is documented below.
 
-There is a third type of input which is not (yet) available on the emulator.  That is pushing buttons and switches and turning dials on the real control panel of the LINC.  Sometimes in this tutorial these operations are referred to since they are linked to the inner workings of the computer.  If the text says "push <kbd>DO</kbd>" that refers to the panel, and if it says "type `DO`" that refers to the SIMH command.
+There is a third type of input which is not (yet) available on the emulator.  That is pushing buttons and switches and turning knobs on the real control panel of the LINC.  Sometimes in this tutorial these operations are referred to since they are linked to the inner workings of the computer.  If the text says "push <kbd>DO</kbd>" that refers to the panel, and if it says "type `DO`" that refers to the SIMH command.
 
 ## Starting LAP6
 
