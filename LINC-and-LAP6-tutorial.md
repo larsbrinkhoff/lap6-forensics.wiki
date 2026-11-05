@@ -81,7 +81,7 @@ There is a third type of input which is not (yet) available on the emulator.  Th
 
 ## Starting LAP6
 
-To start LAP6, mount a tape on drive 0 with LAP6 conventionally starting from block 300.  You do this by typing to SIMH `ATTACH TAPE0 ...`, and then `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, and pushing the panel button <kbd>DO</kbd>.  On the emulator this can be done with the SIMH commands `DEPOSIT LSW 0701`, `DEPOSIT RSW 7300`, `DO`, and then `GO 20`.
+To start LAP6, mount a tape on drive 0 with LAP6 conventionally starting from block 300.  You do this by typing to SIMH `ATTACH TAPE0 ...`, and then `BOOT TAPE0`.  This is a shortcut for toggling RCG (0701) into the left switches, 7300 into the right switches, pushing the panel button <kbd>DO</kbd>, and then pushing <kbd>START 20</kbd>.  On the emulator this can be done with the SIMH commands `DEPOSIT LSW 0701`, `DEPOSIT RSW 7300`, `DO`, and then `GO 20`.
 
 Once LAP6 has started, a line editor is entered.  Most keys add text to the current line.  <kbd>Del</kbd> (also mapped from <kbd>Backspace</kbd>) deletes the entire line.  The _ underscore cursor indicates the current line.  There are no lines visible under the current line, even though they are there in memory.  You should be able to write something like this.
 <img width="510" height="261" alt="image" src="https://github.com/user-attachments/assets/368bd942-245d-44d6-8b55-ee8745e7e3ae" />
