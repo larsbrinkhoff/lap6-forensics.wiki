@@ -158,7 +158,7 @@ It's easy to make a tiny mistake, leaving you with a blank screen and no indicat
 ## Programming model
 
 The LINC programming model looks something like this.
-<img width="1000" height="600" alt="bild" src="https://github.com/user-attachments/assets/a07fa1de-4ed7-4338-964b-943666f0f4e8" />
+<img width="1000" height="600" alt="bild" src="https://github.com/user-attachments/assets/30f0db3b-a8af-47bd-abc2-3de2525cc2ad" />
 
 Light green boxes mean "new" features added in the final 1965 design.  Light blue means internal registers.
 
