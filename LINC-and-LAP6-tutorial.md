@@ -234,11 +234,13 @@ In all skip instructions, i means to invert the skip condition.
 | SXL i n | Skip if external input level is -3V.                       |
 | KST i   | Skip if keyboard key has been struck.                      |
 | SNS i n | Skip if sense switch n is up.                              |
+| PIN i   | Skip if pause interrupt enabled.                           |
+| AZE i   | Skip if accumulator is ±0.                                 |
+| APO i   | Skip if accumulator is positive.                           |
 | LZE i   | Skip if link is zero.                                      |
 | IBZ i   | Skip if the tape head is in an interblock zone.            |
 | OVF i   | Skip if the overflow flag is zet.                          |
 | ZZZ i   | Skip Z bit 0 is zero.                                      |
-| LZE i   | Skip if link is zero.                                      |
 
 ### Tape instructions
 
