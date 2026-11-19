@@ -22,4 +22,4 @@ DEC LINC-8 (low hundreds), PDP-12 (700).
 
 ---
 
-I started an emulator last year.
+Emulator started last year.
