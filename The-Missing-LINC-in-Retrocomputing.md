@@ -12,10 +12,14 @@
 
 ---
 
-LAP Mary Allen Wilkes
+LAP, Mary Allen Wilkes.
 
 ---
 
 Spear micro-LINC.
 
 DEC LINC-8 (low hundreds), PDP-12 (700).
+
+---
+
+I started an emulator last year.
