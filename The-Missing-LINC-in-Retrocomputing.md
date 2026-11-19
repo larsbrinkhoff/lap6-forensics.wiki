@@ -1,4 +1,3 @@
-# The Missing LINC in Retrocomputing
 
 1950s Wes Clark, Whirlwind, TX-0, interactive, single user
 
