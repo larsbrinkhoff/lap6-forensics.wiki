@@ -1,3 +1,6 @@
+Abstract: _The LINC was created at the MIT Lincoln Laboratory in the early 1960s. Was it a personal computer or just a laboratory instrument? We will touch briefly on the history of the machine, and then delve deeper into technical details and a demonstration of an emulator._
+
+---
 
 1950s Wes Clark, Whirlwind, TX-0, interactive, single user
 
