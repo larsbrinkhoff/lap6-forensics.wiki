@@ -5,7 +5,10 @@
 
 ---
 
-LINC started in 1961 and design finalized in 1965.
+- 1961 started
+- 1962 demo
+- 1963 NIH evaluation program
+- 1965 final design update
 
 ---
 
