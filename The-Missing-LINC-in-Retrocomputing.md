@@ -11,4 +11,4 @@ LINC started in 1961 and design finalized in 1965.
 
 Spear micro-LINC.
 
-DEC LINC-8, PDP-12.
+DEC LINC-8 (low hundreds), PDP-12 (700).
